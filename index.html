@@ -64,12 +64,11 @@ h1{font:900 clamp(2.6rem,7vw,4.4rem)/1.02 Rubik,sans-serif;margin:0 0 18px;lette
 /* body */
 main{max-width:640px;margin:0 auto;padding:64px 24px 24px}
 h2{font:900 1.9rem/1.2 Rubik,sans-serif;margin:0 0 20px}
-.what{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:8px}
-.what li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;white-space:nowrap;background:var(--paper);padding:14px 22px;border-radius:12px;
-  -webkit-mask:radial-gradient(circle 8px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 8px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
-.what b{color:var(--wrap);font-size:1.1rem}
-.what span{color:var(--soft);font-size:1rem}
+.what{list-style:none;padding:0;margin:0 0 36px}
+.what li{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.what i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ribbon);color:var(--ink);display:grid;place-items:center}
+.what b{display:block;font-size:1.1rem;line-height:1.3}
+.what span{display:block;color:var(--soft);font-size:1rem;line-height:1.5;margin-top:2px}
 .how{padding-inline-start:1.3em;margin:0 0 20px}
 .how li{padding:6px 0}
 .how li::marker{font:900 1.2rem Rubik,sans-serif;color:var(--wrap)}
@@ -144,7 +143,7 @@ details .btn{margin-top:8px}
 <main>
 
   <h2>מה תראו</h2>
-  <ul class="what"><li><b>סכום כולל</b><span>וכמה פג בקרוב</span></li><li><b>לפי תוקף</b><span>מה נגמר קודם</span></li><li><b>קוד מימוש</b><span>חבוי, עם העתקה</span></li><li><b>סכום קנייה</b><span>אילו שוברים לממש</span></li><li><b>חיפוש מוצר</b><span>איפה אפשר לקנות</span></li></ul>
+  <ul class="what"><li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><text x="12" y="17" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="15" fill="currentColor">₪</text></svg></i><div><b>הסכום הכולל</b><span>של כל המתנות, וכמה ממנו פג ב-90 הימים הקרובים.</span></div></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><div><b>מה נגמר קודם</b><span>למעלה ברשימה, עם ספירת ימים.</span></div></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 12h8M17 12v3M20 12v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><div><b>קוד המימוש</b><span>של כל מתנה, חבוי עד שלוחצים, עם העתקה.</span></div></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 6h2l2 9h9l2-7H7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="16" cy="19" r="1.6" fill="currentColor"/></svg></i><div><b>איזה שוברים לממש</b><span>כשמכניסים סכום קנייה, מהקרוב לפוג.</span></div></li><li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><div><b>איפה לקנות מוצר</b><span>כותבים "מכונת קפה" ומקבלים חנויות שמכבדות את המתנות.</span></div></li></ul>
   <div class="carw"><button class="cb prev" aria-label="הקודם">›</button><button class="cb next" aria-label="הבא">‹</button><div class="car" tabindex="0" aria-label="צילומי מסך מהדוח"><figure><img src="assets/screens/1.webp?v=4" width="585" height="1140" loading="lazy" alt="הסכום הכולל וכל המתנות"><figcaption>הסכום הכולל וכל המתנות</figcaption></figure><figure><img src="assets/screens/2.webp?v=4" width="585" height="1140" loading="lazy" alt="קוד המימוש בלחיצה"><figcaption>קוד המימוש בלחיצה</figcaption></figure><figure><img src="assets/screens/3.webp?v=4" width="585" height="1140" loading="lazy" alt="אילו שוברים לממש"><figcaption>אילו שוברים לממש</figcaption></figure><figure><img src="assets/screens/4.webp?v=4" width="585" height="1140" loading="lazy" alt="איפה לקנות מוצר"><figcaption>איפה לקנות מוצר</figcaption></figure></div></div>
   <section id="install" class="install">
     <h2>התקנה</h2>
