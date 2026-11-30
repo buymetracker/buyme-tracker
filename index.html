@@ -126,6 +126,15 @@ details .btn{margin-top:8px}
   .t{height:136px}
   .t:nth-child(2){top:70px}.t:nth-child(3){top:144px}
 }
+.hl{font-family:Rubik,sans-serif;font-weight:700;display:block;margin-bottom:6px;font-size:1.2rem}
+.stack{height:430px}
+.t.total{top:262px;height:150px;background:var(--ink);color:var(--paper);transform:rotate(1.5deg) translateX(-6px);z-index:4}
+.t.total::after{border-top-color:#5a2a40}
+.t.total .big{color:var(--ribbon)}
+.t.total .lab{font:700 1rem Rubik,sans-serif}
+.t.total .cnt{justify-self:end;font:700 .9rem Rubik,sans-serif;opacity:.75}
+.t.total .big{grid-column:1/-1;font-size:3.2rem;align-self:end}
+@media (max-width:760px){.stack{height:384px}.t.total{top:228px;height:140px}}
 </style>
 </head>
 <body>
@@ -134,13 +143,14 @@ details .btn{margin-top:8px}
     <div>
       <div class="brand"><img src="assets/icon.png?v=2" alt="">BUYME Tracker</div>
       <h1>כמה כסף מחכה לכם <span class="nw">ב-BuyMe?</span></h1>
-      <p class="sub">כל המתנות ברשימה אחת: כמה נשאר בכל אחת, עד מתי, וקוד המימוש. בלי לפתוח אותן אחת-אחת.</p>
+      <p class="sub"><b class="hl">כמה פעמים יצא לכם לספור את כל השוברים שלכם ב-BuyMe? וכמה פעמים התבלבלתם בספירה עד שבסוף הצלחתם? 😆</b> כאן רואים את הסכום הכולל, כמה נשאר בכל מתנה, עד מתי, וקוד המימוש, בלי לפתוח אותן אחת-אחת.</p>
       <a class="cta" href="#install">להתקנה</a>
     </div>
     <div class="stack" aria-hidden="true">
       <div class="t"><span class="a"><i>₪</i>250</span><span class="d">עוד 210 יום</span><span class="n">יום הולדת מהעבודה</span><span class="c">••••••</span></div>
       <div class="t"><span class="a"><i>₪</i>180</span><span class="d">עוד 64 יום</span><span class="n">חתונה של נועה</span><span class="c">••••••</span></div>
       <div class="t"><span class="a"><i>₪</i>95</span><span class="d">עוד 12 יום</span><span class="n">מתנה לחג</span><span class="c">4827 3310</span></div>
+          <div class="t total"><span class="lab">סה״כ זמין לכם</span><span class="cnt">ב-3 מתנות</span><span class="a big"><i>₪</i>525</span></div>
     </div>
   </div>
 </header>
