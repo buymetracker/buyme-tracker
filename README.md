@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" width="112" alt="BUYME Tracker">
+  <img src="assets/icon.png?v=2" width="112" alt="BUYME Tracker">
 </p>
 
 <h1 align="center">BUYME Tracker</h1>

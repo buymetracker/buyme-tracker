@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BUYME Tracker</title>
 <meta name="description" content="כל המתנות שלכם ב-BuyMe ברשימה אחת: כמה נשאר, עד מתי, וקוד המימוש.">
-<link rel="icon" href="assets/favicon.png" sizes="32x32">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.png?v=2" sizes="32x32">
+<link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta property="og:title" content="BUYME Tracker">
 <meta property="og:description" content="כמה כסף מחכה לכם ב-BuyMe?">
 <meta property="og:image" content="https://buymetracker.github.io/buyme-tracker/assets/icon.png">
@@ -24,6 +24,7 @@
 html{background:var(--blush)}
 body{margin:0;font:400 1.125rem/1.7 Varela,system-ui,sans-serif;color:var(--ink)}
 a{color:inherit}
+.nw{white-space:nowrap}
 b,strong,.brand,.cta,.btn,.t .n,.t .d,.codebox>p:first-child,summary{font-family:Rubik,sans-serif;font-weight:700}
 :focus-visible{outline:3px solid var(--ribbon);outline-offset:3px}
 
@@ -114,8 +115,8 @@ details .btn{margin-top:8px}
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="brand"><img src="assets/icon.png" alt="">BUYME Tracker</div>
-      <h1>כמה כסף מחכה לכם ב-BuyMe?</h1>
+      <div class="brand"><img src="assets/icon.png?v=2" alt="">BUYME Tracker</div>
+      <h1>כמה כסף מחכה לכם <span class="nw">ב-BuyMe?</span></h1>
       <p class="sub">כל המתנות ברשימה אחת: כמה נשאר בכל אחת, עד מתי, וקוד המימוש. בלי לפתוח אותן אחת-אחת.</p>
       <a class="cta" href="#install">להתקנה</a>
     </div>
