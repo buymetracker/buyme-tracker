@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://claude.ai/artifact/GXNMQhzKzqdWin87NJCMKM"><b>📲 דף ההתקנה</b></a>
+  <a href="https://buymetracker.github.io/buyme-tracker/#install"><b>📲 דף ההתקנה</b></a>
   &nbsp;·&nbsp;
   <a href="https://buymetracker.github.io/buyme-tracker/">אתר</a>
   &nbsp;·&nbsp;
@@ -33,7 +33,7 @@
 
 ## 📲 התקנה
 
-כל ההוראות, עם איורים, ב**[דף ההתקנה](https://claude.ai/artifact/GXNMQhzKzqdWin87NJCMKM)**.
+כל ההוראות, עם איורים, ב**[דף ההתקנה](https://buymetracker.github.io/buyme-tracker/#install)**.
 
 | מכשיר | איך |
 |---|---|

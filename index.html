@@ -4,56 +4,218 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BUYME Tracker</title>
-<meta name="description" content="כל המתנות שלכם ב-BuyMe במקום אחד: יתרה, תוקף, קוד מימוש וסכום כולל.">
+<meta name="description" content="כל המתנות שלכם ב-BuyMe ברשימה אחת: כמה נשאר, עד מתי, וקוד המימוש.">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:title" content="BUYME Tracker">
-<meta property="og:description" content="כל המתנות שלכם ב-BuyMe במקום אחד">
+<meta property="og:description" content="כמה כסף מחכה לכם ב-BuyMe?">
 <meta property="og:image" content="https://buymetracker.github.io/buyme-tracker/assets/icon.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff7fa,#170b13);--card:light-dark(#fff,#24121d);--ink:light-dark(#1d1320,#f6eef3);--mute:light-dark(#6b5f68,#b9aab4);--acc:#e8195a;--acc2:#ff7a45}
+@font-face{font-family:Suez;src:url(assets/fonts/suez-one-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:Suez;src:url(assets/fonts/suez-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20AC;font-display:swap}
+@font-face{font-family:Assistant;font-weight:400;src:url(assets/fonts/assistant-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:Assistant;font-weight:400;src:url(assets/fonts/assistant-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20AC;font-display:swap}
+@font-face{font-family:Assistant;font-weight:700;src:url(assets/fonts/assistant-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:Assistant;font-weight:700;src:url(assets/fonts/assistant-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20AC;font-display:swap}
+
+:root{--wrap:#cc1457;--ribbon:#ffc531;--ink:#2b0718;--paper:#fffdfb;--blush:#fbe3ea;--soft:#7a4a5e}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Rubik,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.hero{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;text-align:center;padding:56px 20px 72px}
-.hero img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 30px #0004}
-h1{font-size:2.2rem;margin:16px 0 6px;letter-spacing:-.5px}
-.hero p{margin:0 auto;max-width:28em;opacity:.95}
-.btn{display:inline-block;margin-top:24px;background:#fff;color:var(--acc);font-weight:700;padding:14px 28px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px #0003}
-main{max-width:640px;margin:-40px auto 0;padding:0 16px 48px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.f{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 4px 16px #e8195a14}
-.f b{display:block;font-size:1.05rem;margin:6px 0 2px}
-.f span{color:var(--mute);font-size:.92rem}
-.e{font-size:1.6rem}
-h2{font-size:1.2rem;margin:36px 0 10px}
-ul{padding-inline-start:20px;margin:0;color:var(--mute)}
-footer{text-align:center;color:var(--mute);font-size:.85rem;padding:24px}
-footer a{color:inherit}
+html{background:var(--blush)}
+body{margin:0;font:400 1.125rem/1.65 Assistant,system-ui,sans-serif;color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ribbon);outline-offset:3px}
+
+/* hero: wrapping paper with a ribbon */
+.hero{position:relative;background:var(--wrap);color:var(--paper);overflow:hidden;padding:56px 24px 64px}
+.hero::before{content:"";position:absolute;inset:0 auto 0 18%;width:22px;background:var(--ribbon);opacity:.9}
+.wrap{position:relative;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;margin-bottom:40px}
+.brand img{width:36px;height:36px;border-radius:9px}
+h1{font:400 clamp(2.6rem,7vw,4.4rem)/1.02 Suez,serif;margin:0 0 18px;letter-spacing:-.01em}
+.sub{font-size:1.25rem;max-width:24em;margin:0 0 32px;opacity:.92}
+.cta{display:inline-block;background:var(--ribbon);color:var(--ink);font-weight:700;font-size:1.2rem;padding:15px 34px;border-radius:6px;text-decoration:none;box-shadow:0 4px 0 #b3861a}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #b3861a}
+
+/* the stack of gift tickets */
+.stack{position:relative;height:340px}
+.t{position:absolute;inset-inline:0;margin:auto;width:min(320px,88%);height:150px;background:var(--paper);color:var(--ink);border-radius:10px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;align-content:space-between;
+  -webkit-mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  filter:drop-shadow(0 10px 14px #4a00203d)}
+.t::after{content:"";position:absolute;inset-inline:18px;top:50%;border-top:2px dashed #e7c6d2}
+.t .n{font-weight:700;font-size:.95rem;align-self:end}
+.t .d{justify-self:end;align-self:start;font-size:.85rem;font-weight:700;background:var(--blush);color:var(--wrap);padding:2px 10px;border-radius:99px}
+.t .a i{font:700 .6em Assistant,sans-serif;font-style:normal;margin-inline-end:2px}
+.t .a{font:400 2.1rem/1 Suez,serif;direction:ltr;justify-self:start;text-align:right}
+.t .c{justify-self:end;align-self:end;font-size:.85rem;color:var(--soft);direction:ltr}
+.t:nth-child(1){top:0;transform:rotate(-7deg) translateX(-14px)}
+.t:nth-child(2){top:78px;transform:rotate(4deg) translateX(18px)}
+.t:nth-child(3){top:160px;transform:rotate(-2deg)}
+.t:nth-child(3) .d{background:var(--ribbon);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .t{animation:drop .6s cubic-bezier(.2,.8,.3,1.2) backwards}
+  .t:nth-child(2){animation-delay:.12s}.t:nth-child(3){animation-delay:.24s}
+  @keyframes drop{from{opacity:0;translate:0 -40px}}
+}
+
+/* body */
+main{max-width:640px;margin:0 auto;padding:64px 24px 24px}
+h2{font:400 1.9rem/1.2 Suez,serif;margin:0 0 20px}
+.what{list-style:none;padding:0;margin:0 0 64px}
+.what li{padding:14px 0;border-bottom:2px dotted #e2b3c4}
+.what li:last-child{border:0}
+.what b{color:var(--wrap)}
+.how{padding-inline-start:1.3em;margin:0 0 20px}
+.how li{padding:6px 0}
+.how li::marker{font:400 1.2rem Suez,serif;color:var(--wrap)}
+.note{color:var(--soft);font-size:1rem;margin:0 0 56px}
+html{scroll-behavior:smooth}
+.again{text-align:center;margin:0 0 72px}
+.again .cta{box-shadow:0 4px 0 #b3861a}
+footer{text-align:center;color:var(--soft);font-size:.95rem;padding:0 24px 40px}
+
+
+/* install */
+.install{margin:0 0 72px}
+.codebox{background:var(--paper);border-radius:14px;padding:20px;margin:0 0 10px;box-shadow:0 2px 0 #e9bccb}
+.codebox>p:first-child{margin:0 0 12px;font-weight:700}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--wrap);color:var(--paper);font:700 1.1rem Assistant,sans-serif;padding:14px;border-radius:8px;text-align:center;text-decoration:none}
+textarea.code{display:block;width:100%;height:46px;margin:10px 0 0;font:11px/1.3 ui-monospace,monospace;direction:ltr;border:1px solid #e9bccb;border-radius:6px;padding:6px;background:var(--blush);color:var(--soft);resize:none}
+.hint,.sample{font-size:.9rem;color:var(--soft);margin:6px 0 0}
+.sample{margin:0 0 8px}
+.dev{border-top:2px dotted #e2b3c4;padding:28px 0 4px}
+.dev h2{font-size:1.5rem;margin:0 0 6px}
+.dev ol{padding-inline-start:1.3em;margin:10px 0}
+.dev li{padding:6px 0}
+.dev li::marker{font:400 1.2rem Suez,serif;color:var(--wrap)}
+.dev .btn{margin:10px 0 4px}
+.dev .note{margin:0 0 8px}
+.shots{display:flex;gap:10px;margin:10px 0 4px;flex-wrap:wrap;color:var(--ink)}
+.shots svg{width:calc((100% - 20px) / 3);max-width:120px;height:auto;flex:none}
+.shot-ink{fill:var(--ink)}.shot-mute{fill:var(--soft)}.shot-bg{fill:var(--paper)}.shot-line{stroke:var(--soft)}
+details{color:var(--soft);font-size:1rem;margin-top:24px}
+summary{cursor:pointer}
+details .btn{margin-top:8px}
+
+@media (max-width:760px){
+  .hero{padding:32px 20px 40px}
+  .hero::before{inset:auto 0 170px 0;width:auto;height:16px}
+  .wrap{grid-template-columns:1fr;gap:28px}
+  .brand{margin-bottom:28px}
+  .stack{height:300px}
+  .t{height:136px}
+  .t:nth-child(2){top:70px}.t:nth-child(3){top:144px}
+}
 </style>
 </head>
 <body>
 <header class="hero">
-  <img src="assets/icon.png" alt="">
-  <h1>BUYME Tracker</h1>
-  <p>כל המתנות שלכם ב-BuyMe במקום אחד: יתרה, תוקף, קוד מימוש וסכום כולל.</p>
-  <a class="btn" href="https://claude.ai/artifact/GXNMQhzKzqdWin87NJCMKM">📲 להתקנה</a>
-</header>
-<main>
-  <div class="grid">
-    <div class="f"><span class="e">💰</span><b>סכום כולל</b><span>כמה יש לכם, וכמה פג בקרוב</span></div>
-    <div class="f"><span class="e">⏳</span><b>לפי תוקף</b><span>מה שנגמר ראשון, למעלה</span></div>
-    <div class="f"><span class="e">🔑</span><b>קוד מימוש</b><span>חבוי עד לחיצה, עם העתקה</span></div>
-    <div class="f"><span class="e">🛒</span><b>סכום הקנייה</b><span>אילו שוברים לממש</span></div>
-    <div class="f"><span class="e">🔎</span><b>מה מחפשים?</b><span>איפה לקנות מוצר עם המתנות</span></div>
-    <div class="f"><span class="e">📱</span><b>בכל מכשיר</b><span>אייפון, אנדרואיד ומחשב</span></div>
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="assets/icon.png" alt="">BUYME Tracker</div>
+      <h1>כמה כסף מחכה לכם ב-BuyMe?</h1>
+      <p class="sub">כל המתנות ברשימה אחת: כמה נשאר בכל אחת, עד מתי, וקוד המימוש. בלי לפתוח אותן אחת-אחת.</p>
+      <a class="cta" href="#install">להתקנה</a>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="t"><span class="a"><i>₪</i>250</span><span class="d">עוד 210 יום</span><span class="n">יום הולדת מהעבודה</span><span class="c">••••••</span></div>
+      <div class="t"><span class="a"><i>₪</i>180</span><span class="d">עוד 64 יום</span><span class="n">חתונה של נועה</span><span class="c">••••••</span></div>
+      <div class="t"><span class="a"><i>₪</i>95</span><span class="d">עוד 12 יום</span><span class="n">מתנה לחג</span><span class="c">4827 3310</span></div>
+    </div>
   </div>
-  <h2>🔒 פרטיות</h2>
-  <ul>
-    <li>הכל רץ אצלכם בדפדפן, מתוך האתר של BuyMe.</li>
-    <li>הנתונים לא נשלחים לשום מקום.</li>
-    <li>הקוד פתוח ב-<a href="https://github.com/buymetracker/buyme-tracker" style="color:var(--acc)">GitHub</a>.</li>
+</header>
+
+<main>
+  <section id="install" class="install">
+    <h2>התקנה</h2>
+    <div class="codebox">
+      <p>הקוד לסימנייה, אותו קוד לאייפון ולאנדרואיד:</p>
+      <button class="btn" data-copy="bm">העתק את הקוד</button>
+      <textarea class="code" id="bm" readonly onclick="this.select()">javascript:(()=>{var s=document.createElement('script');s.charset='utf-8';s.src='https://buymetracker.github.io/buyme-tracker/t.js?'+Date.now();s.onerror=()=>alert('לא הצלחתי לטעון את BUYME Tracker');document.body.appendChild(s)})()</textarea>
+      <p class="hint">הכפתור לא עובד? לחיצה ארוכה על התיבה ← בחר הכל ← העתק.</p>
+    </div>
+    <p class="sample">האיורים: Safari ב-iOS 26, ו-Chrome באנדרואיד בממשק אנגלית.</p>
+    <section class="dev" id="iphone">
+<h2>אייפון</h2>
+<ol>
+<li><b>•••</b> ← <b>שיתוף</b> ← <b>הוסף סימנייה</b>. שם: <b>ביימי</b>.<div class="shots" data-shot="ios-dots ios-menu ios-add"></div></li>
+<li><b>•••</b> ← <b>סימניות</b> ← <b>ערוך</b> ← <b>ביימי</b>. בכתובת מדביקים את הקוד.<div class="shots" data-shot="ios-bm ios-edit ios-form"></div></li>
+<li>ב-BuyMe (מחוברים): <b>•••</b> ← <b>סימניות</b> ← <b>ביימי</b>.<div class="shots" data-shot="ios-bm ios-run"></div></li>
+</ol>
+</section>
+
+<section class="dev" id="android">
+<h2>אנדרואיד</h2>
+<ol>
+<li><b>⋮</b> (למטה מימין) ← <b>☆</b> להוספת סימנייה.<div class="shots" data-shot="and-star and-menu"></div></li>
+<li><b>⋮</b> ← <b>Bookmarks</b> ← <b>⋮</b> ליד הסימנייה ← <b>Edit</b>. שם: <b>ביימי</b>, ב-URL: הקוד.<div class="shots" data-shot="and-bm and-edit and-form"></div></li>
+<li>ב-BuyMe (מחוברים): מקלידים <b>ביימי</b> בשורת הכתובת ובוחרים את ההצעה עם ☆.<div class="shots" data-shot="and-run"></div></li>
+</ol>
+</section>
+
+<section class="dev" id="pc">
+<h2>מחשב (Chrome)</h2>
+<a class="btn" href="assets/buyme-tracker-extension.zip" download="buyme-tracker.zip">הורד את התוסף</a>
+<ol>
+<li>מחלצים את הקובץ שירד.</li>
+<li>ב-<b>chrome://extensions</b> מדליקים את <b>Developer mode</b> (מצב מפתח).</li>
+<li>לוחצים <b>Load unpacked</b> ובוחרים את התיקייה <b>buyme-tracker</b>.</li>
+</ol>
+<p class="note">אחר כך לוחצים על אייקון התוסף כשמחוברים ל-BuyMe.</p>
+</section>
+
+
+    <details><summary>קוד לבניית קיצור דרך באייפון</summary>
+      <p>קיצורי דרך: <b>+</b> ← <b>הפעל JavaScript בדף אינטרנט</b> ← מדביקים. מדליקים <b>הצג בגיליון השיתוף</b>.</p>
+      <button class="btn" data-copy="sc">העתק קוד לקיצור דרך</button><textarea class="code" id="sc" readonly onclick="this.select()">(async () =&gt; { const KEY = 'buymeTracker'; if (!/buyme\.co\.il$/.test(location.hostname)) return alert('פתח קודם את BuyMe והתחבר לחשבון'); document.getElementById(KEY)?.remove(); try { localStorage.removeItem(KEY); } catch {}  const sleep = ms =&gt; new Promise(r =&gt; setTimeout(r, ms)); const num = v =&gt; { const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/[^\d.]/g, '')); return isFinite(n) ? n : null; }; const pad = x =&gt; String(x).padStart(2, '0'); const toDate = v =&gt; { if (v == null || v === '' || typeof v === 'boolean') return null; if (typeof v === 'number') { const d = new Date(v &lt; 1e11 ? v * 1000 : v); return d.getFullYear() &gt; 2000 ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : null; } const s = String(v), i = s.match(/^(\d{4})-(\d{2})-(\d{2})/), m = s.match(/(\d{1,2})[./-](\d{1,2})[./-](20\d{2}|\d{2})(?!\d)/); return i ? `${i[1]}-${i[2]}-${i[3]}` : m ? `${m[3].length === 2 ? '20' + m[3] : m[3]}-${pad(m[2])}-${pad(m[1])}` : null; }; const cover = document.createElement('div'); cover.id = KEY; cover.dir = 'rtl'; cover.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#fff;color:#222;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:16px system-ui,sans-serif'; cover.innerHTML = '&lt;style&gt;@keyframes bmspin{to{transform:rotate(360deg)}}&lt;/style&gt;&lt;div style="width:44px;height:44px;border:4px solid #f3c1d2;border-top-color:#e8195a;border-radius:50%;animation:bmspin .8s linear infinite"&gt;&lt;/div&gt;&lt;b style="font-size:18px"&gt;אוסף את המתנות שלך…&lt;/b&gt;&lt;div data-n style="color:#666"&gt;רגע אחד&lt;/div&gt;'; document.body.appendChild(cover); const progress = t =&gt; { cover.querySelector('[data-n]').textContent = t; }; const diag = { v: 14 }; let list = null; try { const token = JSON.parse(localStorage.getItem('ember_simple_auth-session') || '{}')?.authenticated?.token; diag.token = !!token; if (token) { const flat = o =&gt; { const f = {}; for (const [k, v] of Object.entries(o || {})) { if (v &amp;&amp; typeof v === 'object' &amp;&amp; !Array.isArray(v)) for (const [k2, v2] of Object.entries(v)) f[`${k}.${k2}`] = v2; else f[k] = v; } return f; }; const find = (f, res, ok) =&gt; { for (const re of res) for (const [k, v] of Object.entries(f)) if (re.test(k) &amp;&amp; (v == null || typeof v !== 'object') &amp;&amp; ok(v)) return v; }; const items = []; for (let page = 1; page &lt;= 20; page++) { progress(items.length ? `נמצאו ${items.length} עד עכשיו` : 'רגע אחד'); const r = await fetch(`/siteapi/vouchers/received?page=${page}&amp;perPage=50`, { credentials: 'include', headers: { Accept: 'application/json', Authorization: `Bearer ${token}` } }); diag.status = r.status; if (!r.ok) break; const j = await r.json(); let arr = []; const scan = (d, depth) =&gt; { if (!d || typeof d !== 'object' || depth &gt; 4) return; if (Array.isArray(d)) { if (d.length &gt; arr.length &amp;&amp; d[0] &amp;&amp; typeof d[0] === 'object') arr = d; } else Object.values(d).forEach(x =&gt; scan(x, depth + 1)); }; scan(j, 0); if (page === 1) { diag.top = Object.keys(j || {}).slice(0, 15).join(','); diag.item = arr[0] ? Object.keys(flat(arr[0])).slice(0, 60).join(',') : ''; } items.push(...arr); if (arr.length &lt; 50) break; await sleep(500); } diag.count = items.length; list = items.map(it =&gt; { const f = flat(it); return { name: String(find(f, [/^(name|title)$/i, /(supplier|business|brand|product|card|voucher).*(name|title)/i, /name|title/i], v =&gt; typeof v === 'string' &amp;&amp; v.trim()) || 'מתנה').slice(0, 60), balance: num(find(f, [/balance|remain|יתרה/i, /amount|value|sum/i], v =&gt; num(v) !== null)), expiry: toDate(find(f, [/expir/i, /valid|until|end_?date|due/i], v =&gt; toDate(v) !== null)), code: it?.data?.serialnumber != null ? String(it.data.serialnumber) : '',  url: it?.data?.url || '', supplierId: it?.data?.supplier?.id || null,  }; }).filter(v =&gt; v.balance !== null); } } catch (e) { diag.error = e.message; } if (!list?.length &amp;&amp; location.pathname.startsWith('/myAccount/wallet')) { const count = () =&gt; (document.body.innerText.match(/(^|\n)\s*יתרה/g) || []).length; let last = -1, still = 0; for (let round = 0; round &lt; 60 &amp;&amp; still &lt; 3; round++) { const n = count(); progress(n ? `נמצאו ${n} עד עכשיו` : 'רגע אחד'); still = n === last ? still + 1 : 0; last = n; window.scrollTo(0, document.documentElement.scrollHeight); for (const el of document.querySelectorAll('*')) if (el.scrollHeight &gt; el.clientHeight + 50 &amp;&amp; /auto|scroll/.test(getComputedStyle(el).overflowY)) el.scrollTop = el.scrollHeight; await sleep(900); } window.scrollTo(0, 0); cover.style.display = 'none'; const lines = document.body.innerText.split('\n').map(l =&gt; l.trim()).filter(Boolean); const skip = l =&gt; /₪|יתרה|לצפי|למימוש|^\d/.test(l); list = []; lines.forEach((l, i) =&gt; { const m = (/^יתרה:?$/.test(l) ? lines[i + 1] || '' : l.startsWith('יתרה') ? l : '').match(/₪\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*₪/); if (!m) return; let name = ''; for (let j = i - 1; j &gt;= Math.max(0, i - 4) &amp;&amp; !name; j--) if (!skip(lines[j])) name = lines[j]; list.push({ name: (name || 'מתנה').slice(0, 60), balance: num(m[1] || m[2]), expiry: null }); }); diag.fallback = list.length; } cover.remove(); list = (list || []).filter(v =&gt; v.balance &gt; 0).sort((a, b) =&gt; (a.expiry || '9999').localeCompare(b.expiry || '9999')); const today = new Date().setHours(0, 0, 0, 0); const daysOf = v =&gt; v.expiry ? Math.ceil((new Date(v.expiry + 'T00:00') - today) / 864e5) : null; const ils = n =&gt; { n = Math.round(n * 100) / 100; return '₪' + n.toLocaleString('he-IL', { minimumFractionDigits: n % 1 ? 2 : 0 }); }; const esc = s =&gt; String(s).replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/"/g, '&amp;quot;'); const short = n =&gt; n.split(/\s+-\s*|-\s+/)[0] || n;  const badge = n =&gt; (short(n).replace(/^buyme\s*/i, '').split(/\s+/)[0] || 'BUYME').slice(0, 5).toUpperCase(); const tint = n =&gt; ['#1d1320', '#5aa9e6', '#7a9e7e', '#c77d3a', '#8e6bbf', '#d0576b'][[...short(n)].reduce((h, c) =&gt; h + c.charCodeAt(0), 0) % 6]; const valid = list.filter(v =&gt; { const d = daysOf(v); return d === null || d &gt;= 0; }); const total = valid.reduce((s, v) =&gt; s + v.balance, 0); const soon = valid.filter(v =&gt; { const d = daysOf(v); return d !== null &amp;&amp; d &lt;= 90; }), soonSum = soon.reduce((s, v) =&gt; s + v.balance, 0); const types = [...new Map(list.map(v =&gt; [v.supplierId || short(v.name), short(v.name)])).entries()]; const cbtn = 'padding:3px 9px;border:1.5px solid #e8195a;border-radius:8px;background:#fff;color:#e8195a;font:700 12px system-ui;direction:ltr;cursor:pointer'; const box = document.createElement('div'); box.id = KEY; box.dir = 'rtl'; box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#f6f3f5;color:#1d1320;overflow:auto;-webkit-overflow-scrolling:touch'; const S = '#' + KEY; box.innerHTML = `&lt;style&gt; ${S},${S} *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;letter-spacing:normal} ${S} button{cursor:pointer;margin:0} ${S} .bt-top{background:linear-gradient(135deg,#e8195a,#ff8a28);color:#fff;padding:14px 16px 46px} ${S} .bt-row{display:flex;align-items:center;gap:8px} ${S} .bt-brand{flex:1;font:800 17px system-ui} ${S} .bt-x{width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:17px} ${S} .bt-sub{font-size:12px;opacity:.85} ${S} .bt-total{margin:-36px 12px 0;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(232,25,90,.12);display:flex;align-items:flex-end;justify-content:space-between;gap:8px} ${S} .bt-total small{display:block;color:#6b5f68;font-size:12px} ${S} .bt-sum{font:800 28px system-ui;letter-spacing:-.5px} ${S} .bt-soon{background:#fff0f4;color:#c2134b;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap} ${S} .bt-card{background:#fff;border-radius:14px;padding:12px;margin:10px 12px 0} ${S} .bt-card label{display:block;font-weight:700;font-size:14px} ${S} .bt-hint{font-size:12px;color:#8a7f87;font-weight:400} ${S} .bt-card input{display:block;width:100%;margin:8px 0 0;padding:10px 12px;font:16px system-ui;border:1.5px solid #eadde3;border-radius:10px;background:#fbf9fa;color:#1d1320;-webkit-appearance:none} ${S} .bt-card input:focus{outline:2px solid #e8195a;border-color:#e8195a} ${S} [data-out]:not(:empty){margin-top:8px} ${S} .bt-tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 12px 8px;padding-bottom:2px} ${S} .bt-tab{flex:none;border:0;border-radius:999px;padding:6px 12px;font:600 12px system-ui;background:#fff;color:#6b5f68} ${S} .bt-tab.on{background:#1d1320;color:#fff} ${S} .bt-list{display:grid;gap:6px;margin:0 12px 16px} ${S} .bt-g{background:#fff;border-radius:12px;padding:10px 12px} ${S} .bt-gr{display:flex;align-items:center;gap:10px} ${S} .bt-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:800 10px system-ui;color:#fff;flex:none} ${S} .bt-mid{flex:1;min-width:0} ${S} .bt-nm{font-weight:700;color:#1d1320;text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} ${S} .bt-ex{display:flex;gap:6px;align-items:center;font-size:12px;color:#6b5f68;flex-wrap:wrap} ${S} .bt-chip{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap} ${S} .bt-red{background:#ffe3e9;color:#c2134b}${S} .bt-amb{background:#fff3d6;color:#9a6400}${S} .bt-grn{background:#e6f4ea;color:#2e7d4f}${S} .bt-gry{background:#eee;color:#777} ${S} .bt-amt{font:800 15px system-ui;white-space:nowrap} ${S} .bt-code{border:1.5px solid #e8195a;color:#e8195a;background:#fff;border-radius:8px;font:700 12px system-ui;padding:5px 10px;flex:none} ${S} .bt-reveal{margin-top:8px;display:flex;align-items:center;gap:8px;background:#fff0f4;border-radius:10px;padding:8px 10px} ${S} .bt-reveal span{flex:1;font:700 16px ui-monospace,Menlo,monospace;direction:ltr;text-align:left;letter-spacing:1px;word-break:break-all;color:#1d1320} ${S} .bt-copy{border:0;background:#e8195a;color:#fff;border-radius:8px;font:700 12px system-ui;padding:6px 10px} ${S} .bt-empty{color:#6b5f68;text-align:center;padding:20px} ${S} .bt-foot{font-size:12px;color:#8a7f87;text-align:center;margin:0 12px 24px} &lt;/style&gt; &lt;div class="bt-top"&gt;&lt;div class="bt-row"&gt;&lt;div class="bt-brand"&gt;BUYME Tracker&lt;/div&gt;&lt;button class="bt-x" data-a="close" aria-label="סגור"&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;div class="bt-sub"&gt;לחיצה על ✕ חוזרת לאתר&lt;/div&gt;&lt;/div&gt; &lt;div class="bt-total"&gt;&lt;div&gt;&lt;small&gt;סה"כ בתוקף&lt;/small&gt;&lt;div class="bt-sum"&gt;${ils(total)}&lt;/div&gt;&lt;small&gt;ב-&lt;b&gt;${valid.length}&lt;/b&gt; שוברים&lt;/small&gt;&lt;/div&gt;${soon.length ? `&lt;span class="bt-soon"&gt;${ils(soonSum)} יפוג ב-90 יום&lt;/span&gt;` : ''}&lt;/div&gt; &lt;div class="bt-card"&gt;&lt;label&gt;סכום הקנייה&lt;div class="bt-hint"&gt;רשימת השוברים שיספיקו לקנייה מסודרים לפי תוקף&lt;/div&gt;&lt;input data-in="pay" type="number" inputmode="decimal" placeholder="סכום בשקלים"&gt;&lt;/label&gt;&lt;div data-out="pay"&gt;&lt;/div&gt;&lt;/div&gt; &lt;div class="bt-card"&gt;&lt;label&gt;מה מחפשים?&lt;div class="bt-hint"&gt;נציג חנויות שמקבלות את השוברים שלך ומוכרות את זה&lt;/div&gt;&lt;input data-in="find" type="search" placeholder="למשל: שואב, מקרר, מסעדה"&gt;&lt;/label&gt;&lt;div data-out="find"&gt;&lt;/div&gt;&lt;/div&gt; &lt;div class="bt-tabs"&gt;${[['all', 'הכל'], ...types.map(([k, n]) =&gt; ['t:' + k, n]), ...(soon.length ? [['soon', 'פגים בקרוב']] : [])].map(([k, n], i) =&gt; `&lt;button class="bt-tab${i ? '' : ' on'}" data-a="tab" data-k="${esc(k)}"&gt;${esc(n)}&lt;/button&gt;`).join('')}&lt;/div&gt; &lt;div class="bt-list"&gt;&lt;/div&gt; &lt;div class="bt-foot"&gt;לחיצה על שם מתנה פותחת אותה ב-BuyMe&lt;/div&gt;`; const listEl = box.querySelector('.bt-list'); const draw = k =&gt; { const shown = list.filter(v =&gt; k === 'all' || (k === 'soon' ? soon.includes(v) : 't:' + (v.supplierId || short(v.name)) === k)); listEl.innerHTML = shown.map(v =&gt; { const d = daysOf(v), i = list.indexOf(v); const chip = d === null ? '' : d &lt; 0 ? '&lt;span class="bt-chip bt-gry"&gt;פג תוקף&lt;/span&gt;' : `&lt;span class="bt-chip ${d &lt;= 30 ? 'bt-red' : d &lt;= 90 ? 'bt-amb' : 'bt-grn'}"&gt;${d &gt;= 730 ? Math.floor(d / 365) + ' שנים' : d + ' יום'}&lt;/span&gt;`; let url = ''; try { url = v.url ? new URL(v.url, location.origin).href : ''; } catch {} if (!/^https:\/\//.test(url)) url = ''; return `&lt;div class="bt-g" style="${d !== null &amp;&amp; d &lt; 0 ? 'opacity:.55' : ''}"&gt;&lt;div class="bt-gr"&gt;&lt;span class="bt-ic" style="background:${tint(v.name)}"&gt;${esc(badge(v.name))}&lt;/span&gt;&lt;div class="bt-mid"&gt;${url ? `&lt;a class="bt-nm" href="${esc(url)}" target="_blank" rel="noopener"&gt;${esc(short(v.name))}&lt;/a&gt;` : `&lt;span class="bt-nm"&gt;${esc(short(v.name))}&lt;/span&gt;`}&lt;div class="bt-ex"&gt;${chip}${v.expiry ? `&lt;span&gt;עד ${v.expiry.split('-').reverse().join('/')}&lt;/span&gt;` : ''}&lt;/div&gt;&lt;/div&gt;&lt;span class="bt-amt"&gt;${ils(v.balance)}&lt;/span&gt;${v.code ? `&lt;button class="bt-code" data-a="reveal" data-i="${i}"&gt;קוד&lt;/button&gt;` : ''}&lt;/div&gt;&lt;/div&gt;`; }).join('') || `&lt;div class="bt-empty"&gt;${diag.token === false ? 'נראה שאתה לא מחובר. התחבר ל-BuyMe והפעל שוב.' : 'לא נמצאו מתנות עם יתרה.'}&lt;/div&gt;`; }; draw('all'); box.onclick = e =&gt; { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a; if (a === 'close') box.remove(); if (a === 'tab') { box.querySelectorAll('.bt-tab').forEach(t =&gt; t.classList.toggle('on', t === b)); draw(b.dataset.k); } if (a === 'reveal') { const g = b.closest('.bt-g'), open = g.querySelector('.bt-reveal'); if (open) { open.remove(); b.textContent = 'קוד'; return; } g.insertAdjacentHTML('beforeend', `&lt;div class="bt-reveal"&gt;&lt;span&gt;${esc(list[+b.dataset.i].code)}&lt;/span&gt;&lt;button class="bt-copy" data-a="copy" data-i="${b.dataset.i}"&gt;העתק&lt;/button&gt;&lt;/div&gt;`); b.textContent = 'הסתר'; } if (a === 'copy') (navigator.clipboard ? navigator.clipboard.writeText(list[+b.dataset.i].code) : Promise.reject()).then(() =&gt; { b.textContent = 'הועתק ✓'; }, () =&gt; {}); if (a === 'code') { const open = b.dataset.open === '1'; b.dataset.open = open ? '' : '1'; b.textContent = open ? 'הצג' : list[+b.dataset.i].code; b.style.fontFamily = open ? '' : 'ui-monospace,monospace'; } }; document.body.appendChild(box); const live = list.filter(v =&gt; !v.expiry || new Date(v.expiry + 'T00:00') &gt;= today); const payOut = box.querySelector('[data-out="pay"]'); box.querySelector('[data-in="pay"]').oninput = e =&gt; { const want = parseFloat(e.target.value); if (!(want &gt; 0)) { payOut.innerHTML = ''; return; } let left = want; const use = []; const MIN = 10, small = live.filter(v =&gt; v.balance &lt; MIN);  for (const v of live) { if (v.balance &lt; MIN) continue; if (left &lt;= 0) break; const take = Math.min(v.balance, left); use.push({ v, take }); left = Math.round((left - take) * 100) / 100; } const short = n =&gt; n.split(/\s+-\s*|-\s+/)[0] || n;  payOut.innerHTML = `&lt;div style="background:#fff2f6;border-radius:10px;padding:6px 10px"&gt;${use.map(({ v, take }) =&gt; `&lt;div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f3d2dd"&gt;&lt;div style="flex:1;min-width:0"&gt;&lt;div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"&gt;${esc(short(v.name))}&lt;/div&gt;&lt;div style="font-size:13px;color:#666"&gt;${take &lt; v.balance ? `₪${take.toLocaleString('he-IL')} מתוך ${ils(v.balance)}` : ils(take)}${v.expiry ? ` · עד ${v.expiry.split('-').reverse().join('/')}` : ''}&lt;/div&gt;&lt;/div&gt;${v.code ? `&lt;button data-a="code" data-i="${list.indexOf(v)}" style="${cbtn};flex:none"&gt;הצג&lt;/button&gt;` : ''}&lt;/div&gt;`).join('')}&lt;b style="display:block;margin-top:6px"&gt;${left &gt; 0 ? `חסרים ${ils(left)}` : use.length === 1 ? `שובר אחד מכסה את ${ils(want)}` : `${use.length} שוברים מכסים את ${ils(want)}`}&lt;/b&gt;&lt;div style="color:#888;font-size:12px"&gt;כדאי לוודא שהשוברים מתקבלים בחנות, ולפעמים יש הגבלה על מספר השוברים בקנייה.&lt;/div&gt;${small.length ? `&lt;div style="color:#888;font-size:12px;margin-top:4px;padding-top:4px;border-top:1px dashed #f3d2dd"&gt;לא כללתי ${small.length === 1 ? 'שובר אחד' : small.length + ' שוברים'} עם פחות מ-₪${MIN} (${ils(Math.round(small.reduce((a, v) =&gt; a + v.balance, 0) * 100) / 100)} בסך הכל). ${small.length === 1 ? 'הוא עדיין מופיע' : 'הם עדיין מופיעים'} ברשימה למטה.&lt;/div&gt;` : ''}&lt;/div&gt;`; }; const brandsBy = {}; const brandsFor = async id =&gt; brandsBy[id] ??= fetch(`/siteapi/brands/${id}`, { headers: { Accept: 'application/json' } }).then(r =&gt; r.json()).then(j =&gt; j.brands || []).catch(() =&gt; []); const ids = [...new Set(live.map(v =&gt; v.supplierId || 13438757))];  const findOut = box.querySelector('[data-out="find"]'); let timer; box.querySelector('[data-in="find"]').oninput = e =&gt; { clearTimeout(timer); const words = e.target.value.trim().split(/\s+/).filter(w =&gt; w.length &gt; 1); if (!words.length) { findOut.innerHTML = ''; return; } timer = setTimeout(async () =&gt; { findOut.textContent = 'מחפש…'; const PRE = /^[הובלמשכ]/, SUF = ['', 'ים', 'ות', 'ת', 'י', 'ה', 'יות']; const tok = x =&gt; x.split(/[^\p{L}\p{N}]+/u).filter(Boolean); const same = (t, w) =&gt; {  for (const x of [t, PRE.test(t) ? t.slice(1) : null]) if (x) for (const s of SUF) if (x === w + s || (w.length &gt;= 4 &amp;&amp; /[תה]$/.test(w) &amp;&amp; x === w.slice(0, -1) + s) || (w.endsWith('ים') &amp;&amp; x === w.slice(0, -2) + s)) return true; return false; }; const fieldsOf = b =&gt; { const s = (b.subcategories_on_brands || []).map(x =&gt; x.name); return s.length ? s : (b.categories_on_brands || []).map(x =&gt; x.name).filter(n =&gt; !/אל תפספסו|חדש על המדף|מחבקים|black|מבצע/i.test(n)); }; const ws = words.map(w =&gt; w.toLowerCase()), every = new Map(); for (const id of ids) for (const b of await brandsFor(id)) { if (!every.has(b.id)) { let terms = []; try { terms = JSON.parse(b.searchTerms || '[]'); } catch {} let head = 0, mod = 0, some = 0; for (const term of [b.title, b.siteSlogan || '', ...terms]) { const ts = tok(String(term).toLowerCase()); if (!ts.length) continue; const pos = ws.map(w =&gt; ts.findIndex(t =&gt; same(t, w))); if (pos.every(p =&gt; p &gt;= 0)) pos[0] === 0 ? head++ : mod++; else if (pos[0] === 0) some++; } every.set(b.id, { b, head, mod, some, subs: fieldsOf(b), cards: new Set() }); } every.get(b.id).cards.add(id); } const E = [...every.values()]; let main = E.filter(h =&gt; h.head), partial = false; if (!main.length &amp;&amp; ws.length &gt; 1) { main = E.filter(h =&gt; h.some); partial = main.length &gt; 0; } const votes = {}; for (const h of main) for (const x of h.subs) votes[x] = (votes[x] || 0) + 1 / h.subs.length;  const v = Object.entries(votes).sort((a, b) =&gt; b[1] - a[1]); const field = v.length &amp;&amp; (v.length === 1 || v[0][1] &gt; v[1][1] + 0.01) ? v[0][0] : null; const inF = h =&gt; field &amp;&amp; h.subs.includes(field) ? 1 : 0; main.sort((a, b) =&gt; inF(b) - inF(a) || b.head - a.head); const inside = main.filter(inF).length, also = field &amp;&amp; inside &gt;= 2 &amp;&amp; inside / main.length &gt;= 0.6 ? main.filter(h =&gt; !inF(h)) : []; if (also.length) main = main.filter(inF); main.splice(15); const used = new Set([...main, ...also].map(h =&gt; h.b.id)), acc = partial ? [] : E.filter(h =&gt; !h.head &amp;&amp; h.mod); const more = field ? E.filter(h =&gt; !used.has(h.b.id) &amp;&amp; !h.mod &amp;&amp; h.subs.includes(field)) : []; const safe = u =&gt; /^https:\/\//.test(u || '') ? u : null; const row = ({ b, cards }) =&gt; { const mine = live.filter(v =&gt; cards.has(v.supplierId || 13438757)), sum = mine.reduce((s, v) =&gt; s + v.balance, 0), link = safe(b.siteLink || b.siteAddress); return `&lt;div style="padding:6px 0;border-bottom:1px solid #e6e6e6"&gt;&lt;b&gt;${link ? `&lt;a href="${esc(link)}" target="_blank" rel="noopener" style="color:#e8195a"&gt;${esc(b.title)}&lt;/a&gt;` : esc(b.title)}&lt;/b&gt; &lt;span style="color:#666;font-size:13px"&gt;${b.online_redeem ? '· גם באונליין' : '· בחנות'}${b.siteSlogan ? ' · ' + esc(b.siteSlogan) : ''}&lt;/span&gt;&lt;div style="font-size:13px;color:#444"&gt;יש לך כאן ${ils(Math.round(sum * 100) / 100)} ב-${mine.length} שוברים&lt;/div&gt;&lt;/div&gt;`; }; const box = l =&gt; `&lt;div style="background:#f7f7f7;border-radius:10px;padding:6px 10px;margin-top:4px"&gt;${l.map(row).join('')}&lt;/div&gt;`; const group = (title, l, open) =&gt; l.length ? `&lt;details${open ? ' open' : ''} style="margin-top:8px"&gt;&lt;summary style="font-size:14px;font-weight:600;cursor:pointer"&gt;${title} (${l.length})&lt;/summary&gt;${box(l.slice(0, 12))}&lt;/details&gt;` : ''; findOut.innerHTML = main.length || acc.length ? `${partial ? '&lt;div style="font-size:12px;color:#888;margin-bottom:4px"&gt;לא מצאתי חנות שמתאימה לכל המילים. אלה חנויות שמתאימות לחלק מהן:&lt;/div&gt;' : ''}${main.length ? box(main) : '&lt;div style="color:#666"&gt;לא מצאתי חנות שמוכרת בדיוק את זה.&lt;/div&gt;'}${group(`עוד חנויות בתחום ${esc(field || '')}`, more, true)}${group('מוצרים נלווים', acc, !main.length)}${group('אולי גם', also, false)}` : '&lt;div style="color:#666"&gt;לא נמצא עסק מתאים. נסה מילה אחרת, למשל "חשמל".&lt;/div&gt;'; }, 400); }; })().catch(e=&gt;alert(e.message)).finally(()=&gt;completion());</textarea><p class="hint">הכפתור לא עובד? לחיצה ארוכה על התיבה ← בחר הכל ← העתק.</p>
+    </details>
+  </section>
+
+  <h2>מה תראו</h2>
+  <ul class="what">
+    <li><b>הסכום הכולל</b> של כל המתנות, וכמה ממנו פג ב-90 הימים הקרובים.</li>
+    <li><b>מה נגמר קודם</b>, למעלה ברשימה, עם ספירת ימים.</li>
+    <li><b>קוד המימוש</b> של כל מתנה, חבוי עד שלוחצים, עם העתקה.</li>
+    <li><b>איזה שוברים לממש</b> כשמכניסים סכום קנייה, מהקרוב לפוג.</li>
+    <li><b>איפה לקנות מוצר</b>: כותבים "מכונת קפה" ומקבלים חנויות שמכבדות את המתנות.</li>
   </ul>
+  <p class="note">הכל רץ אצלכם בדפדפן. הנתונים לא נשלחים לשום מקום, והקוד <a href="https://github.com/buymetracker/buyme-tracker">פתוח ב-GitHub</a>.</p>
 </main>
-<footer>כלי עצמאי, לא של BuyMe · <a href="https://github.com/buymetracker/buyme-tracker">GitHub</a></footer>
+<footer>כלי עצמאי, לא של BuyMe.</footer>
+<script>{
+/* schematic phone screens, one per step; the pink ring marks where to tap */
+const W=120,H=230,A="#cc1457";
+const t=(x,y,str,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||9}" font-family="Assistant,sans-serif" text-anchor="${o.a||'end'}" class="${o.c||'shot-ink'}"${o.w?' font-weight="700"':''}${o.f?` fill="${o.f}"`:''}>${str}</text>`;
+const ring=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${A}" fill-opacity=".12" stroke="${A}" stroke-width="2"/>`;
+const row=(y,str,hl,icon='')=>(hl?ring(8,y-11,104,17):'')+t(104,y,str)+(icon?t(16,y,icon,{a:'start'}):'')+`<line x1="10" x2="110" y1="${y+6}" y2="${y+6}" class="shot-line" stroke-width=".5"/>`;
+const field=(y,label,val,hl)=>t(108,y,label,{s:7,c:'shot-mute'})+`<rect x="10" y="${y+4}" width="100" height="16" rx="4" class="shot-bg" stroke-width=".8" stroke="currentColor" opacity=".9"/>`+(hl?ring(8,y+2,104,20):'')+t(104,y+15,val,{s:8.5});
+const phone=(inner,ios)=>`<svg viewBox="0 0 ${W} ${H}" direction="ltr" style="direction:ltr" aria-hidden="true"><rect x="1" y="1" width="${W-2}" height="${H-2}" rx="16" class="shot-bg" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>${ios?`<rect x="44" y="7" width="32" height="7" rx="3.5" class="shot-ink" opacity=".8"/>`:`<circle cx="60" cy="10" r="3" class="shot-ink" opacity=".8"/>`}${inner}</svg>`;
+const page=`<rect x="10" y="40" width="100" height="10" rx="3" class="shot-mute" opacity=".25"/><rect x="10" y="56" width="70" height="10" rx="3" class="shot-mute" opacity=".25"/><rect x="10" y="72" width="88" height="10" rx="3" class="shot-mute" opacity=".25"/>`;
+const sheet=(y)=>`<rect x="3" y="${y}" width="114" height="${H-y-3}" rx="12" class="shot-bg" stroke="currentColor" stroke-opacity=".25"/>`;
+const shareIcon=(x,y)=>`<rect x="${x-5}" y="${y-3}" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M${x} ${y+3}V${y-8}M${x-3.5} ${y-4.5}L${x} ${y-8}L${x+3.5} ${y-4.5}" fill="none" stroke="currentColor" stroke-width="1.3"/>`;
+const lt=(x,y,str,o={})=>t(x,y,str,{a:'start',...o});
+const bar=`<rect x="8" y="18" width="104" height="14" rx="7" class="shot-mute" opacity=".2"/>`+lt(14,28,"buyme.co.il",{s:6.5,c:'shot-mute'});
+const tb=hl=>`<rect x="3" y="204" width="114" height="22" class="shot-mute" opacity=".12"/>`+t(18,219,"⌂",{a:'middle',s:11})+t(46,219,"+",{a:'middle',s:12})+`<rect x="68" y="210" width="12" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>`+t(74,219,"39",{a:'middle',s:5.5})+t(102,220,"⋮",{a:'middle',s:12})+(hl?ring(94,207,16,17):'');
+const menu=(hlStar,hlBm)=>`<rect x="30" y="40" width="86" height="160" rx="10" class="shot-bg" stroke="currentColor" stroke-opacity=".25"/>`+["←","→","☆","⬇","↻"].map((g,i)=>`<circle cx="${42+i*16}" cy="56" r="7" class="shot-mute" opacity=".15"/>`+t(42+i*16,59,g,{a:'middle',s:8})).join("")+(hlStar?ring(64,47,18,18):'')+["New tab","History","Downloads","Bookmarks","Recent tabs"].map((n,i)=>(hlBm&&n==="Bookmarks"?ring(33,73+i*22,80,18):'')+lt(40,86+i*22,n,{s:8})).join("");
+const SHOTS={
+ "and-menu":phone(bar+menu(1,0)+tb(0)),
+ "and-bm":phone(bar+menu(0,1)+tb(0)),
+ "ios-dots":phone(page+`<rect x="22" y="198" width="70" height="20" rx="10" class="shot-mute" opacity=".18"/>`+t(57,211,"buyme.co.il",{a:'middle',s:7,c:'shot-mute'})+t(14,212,"‹",{a:'start',s:14,c:'shot-mute'})+`<circle cx="104" cy="208" r="10" class="shot-mute" opacity=".18"/>`+t(104,211,"•••",{a:'middle',s:8})+ring(92,197,24,22),1),
+ "ios-menu":phone(page+`<rect x="40" y="112" width="74" height="82" rx="10" class="shot-bg" stroke="currentColor" stroke-opacity=".3"/>`+[["שיתוף",1],["סימניות",0],["כל הכרטיסיות",0],["כרטיסייה חדשה",0]].map(([n,h],i)=>(h?ring(43,116+i*19,68,17):'')+t(106,128+i*19,n,{s:8.5})).join('')+`<circle cx="104" cy="208" r="10" class="shot-mute" opacity=".18"/>`+t(104,211,"•••",{a:'middle',s:8}),1),
+ "ios-bm":phone(page+`<rect x="40" y="112" width="74" height="82" rx="10" class="shot-bg" stroke="currentColor" stroke-opacity=".3"/>`+[["שיתוף",0],["סימניות",1],["כל הכרטיסיות",0],["כרטיסייה חדשה",0]].map(([n,h],i)=>(h?ring(43,116+i*19,68,17):'')+t(106,128+i*19,n,{s:8.5})).join('')+`<circle cx="104" cy="208" r="10" class="shot-mute" opacity=".18"/>`+t(104,211,"•••",{a:'middle',s:8}),1),
+ "ios-share":phone(page+`<rect x="3" y="196" width="114" height="31" rx="0" class="shot-mute" opacity=".12"/>`+t(104,214,"‹",{s:14,c:'shot-mute'})+shareIcon(60,214)+ring(48,200,24,24)+t(16,214,"⧉",{a:'start',s:10,c:'shot-mute'})+`<rect x="22" y="20" width="76" height="12" rx="6" class="shot-mute" opacity=".2"/>`+t(60,29,"buyme.co.il",{a:'middle',s:7,c:'shot-mute'}),1),
+ "ios-add":phone(page+sheet(110)+row(132,"העתק")+row(152,"הוסף סימנייה",1,"▭")+row(172,"הוסף למועדפים")+row(192,"חיפוש בעמוד"),1),
+ "ios-edit":phone(t(104,34,"סימניות",{s:11,w:1})+row(58,"מועדפים")+row(78,"ביימי",0,"☆")+row(98,"קריאה מאוחרת")+ring(8,201,30,16)+t(14,212,"ערוך",{a:'start',f:A,w:1}),1),
+ "ios-form":phone(t(60,34,"עריכת סימנייה",{a:'middle',s:10,w:1})+field(54,"שם","ביימי")+field(88,"כתובת","javascript:(async…",1)+t(60,140,"מדביקים כאן את הקוד",{a:'middle',s:8,f:A}),1),
+ "ios-run":phone(t(104,34,"סימניות",{s:11,w:1})+row(58,"מועדפים")+row(78,"ביימי",1,"☆")+row(98,"קריאה מאוחרת")+`<rect x="22" y="150" width="76" height="40" rx="8" fill="${A}" fill-opacity=".1"/>`+t(60,168,"הדוח נפתח",{a:'middle',s:9,f:A,w:1})+t(60,180,"מעל BuyMe",{a:'middle',s:8,f:A}),1),
+ "and-star":phone(bar+page+tb(1)),
+ "and-edit":phone(lt(12,34,"Mobile bookmarks",{s:9.5,w:1})+lt(14,60,"ביימי",{s:9})+t(106,60,"⋮",{a:'middle',s:11})+ring(98,49,16,17)+`<line x1="10" x2="110" y1="66" y2="66" class="shot-line" stroke-width=".5"/>`+`<rect x="56" y="70" width="58" height="44" rx="6" class="shot-bg" stroke="currentColor" stroke-opacity=".3"/>`+ring(58,73,54,17)+lt(64,85,"Edit",{f:A,w:1})+lt(64,104,"Delete")),
+ "and-form":phone(lt(12,34,"Edit bookmark",{s:10,w:1})+[["Name","ביימי",0],["Folder","Mobile bookmarks",0],["URL","javascript:(async…",1]].map(([l,v,h],i)=>lt(12,52+i*30,l,{s:7,c:'shot-mute'})+`<rect x="10" y="${56+i*30}" width="100" height="16" rx="4" class="shot-bg" stroke="currentColor" stroke-opacity=".5"/>`+(h?ring(8,54+i*30,104,20):'')+lt(14,67+i*30,v,{s:8})).join("")+t(60,152,"מדביקים כאן את הקוד",{a:'middle',s:8,f:A})),
+ "and-run":phone(`<rect x="8" y="18" width="104" height="14" rx="7" class="shot-mute" opacity=".2"/>`+lt(14,28,"ביימי|",{s:8})+`<rect x="3" y="38" width="114" height="50" class="shot-bg"/>`+ring(6,44,108,18)+lt(14,56,"☆  ביימי",{s:8.5})+lt(14,78,"⌕  ביימי",{s:8.5,c:'shot-mute'})+`<line x1="10" x2="110" y1="66" y2="66" class="shot-line" stroke-width=".5"/>`+t(60,120,"בוחרים את השורה עם הכוכב",{a:'middle',s:7.5,f:A})),
+};
+for(const d of document.querySelectorAll("[data-shot]"))d.innerHTML=d.dataset.shot.split(" ").map(k=>SHOTS[k]||"").join("");
+for(const b of document.querySelectorAll("[data-copy]")){const t=b.textContent;b.onclick=async()=>{const c=document.getElementById(b.dataset.copy);
+ try{await navigator.clipboard.writeText(c.value);b.textContent="הועתק ✓"}catch{c.select();b.textContent="סמנו והעתיקו"}setTimeout(()=>b.textContent=t,2500)}}
+}</script>
 </body>
 </html>
