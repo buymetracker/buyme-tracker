@@ -32,7 +32,7 @@ b,strong,.brand,.cta,.btn,.t .n,.t .d,.codebox>p:first-child,summary{font-family
 .hero{position:relative;background:var(--wrap);color:var(--paper);overflow:hidden;padding:56px 24px 64px}
 .hero::before{content:"";position:absolute;inset:0 auto 0 18%;width:22px;background:var(--ribbon);opacity:.9}
 .wrap{position:relative;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;margin-bottom:40px}
+.brand{display:flex;white-space:nowrap;align-items:center;gap:10px;font-weight:700;font-size:1rem;margin-bottom:40px}
 .brand img{width:36px;height:36px;border-radius:9px}
 h1{font:900 clamp(2.6rem,7vw,4.4rem)/1.02 Rubik,sans-serif;margin:0 0 18px;letter-spacing:-.01em}
 .sub{font-size:1.25rem;max-width:24em;margin:0 0 32px;opacity:.92}
@@ -104,7 +104,8 @@ details .btn{margin-top:8px}
   .hero{padding:32px 20px 40px}
   .hero::before{inset:auto 0 170px 0;width:auto;height:16px}
   .wrap{grid-template-columns:1fr;gap:28px}
-  .brand{margin-bottom:28px}
+  .brand{margin-bottom:24px}
+  h1{font-size:2.5rem}
   .stack{height:300px}
   .t{height:136px}
   .t:nth-child(2){top:70px}.t:nth-child(3){top:144px}
@@ -116,8 +117,8 @@ details .btn{margin-top:8px}
   <div class="wrap">
     <div>
       <div class="brand"><img src="assets/icon.png?v=2" alt="">BUYME Tracker</div>
-      <h1>כמה כסף מחכה לכם <span class="nw">ב-BuyMe?</span></h1>
-      <p class="sub">כל המתנות ברשימה אחת: כמה נשאר בכל אחת, עד מתי, וקוד המימוש. בלי לפתוח אותן אחת-אחת.</p>
+      <h1>כמה כסף מחכה לכם במתנות?</h1>
+      <p class="sub">כל המתנות שלכם ב-BuyMe ברשימה אחת: כמה נשאר בכל אחת, עד מתי, וקוד המימוש. בלי לפתוח אותן אחת-אחת.</p>
       <a class="cta" href="#install">להתקנה</a>
     </div>
     <div class="stack" aria-hidden="true">
