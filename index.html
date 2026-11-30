@@ -64,10 +64,12 @@ h1{font:900 clamp(2.6rem,7vw,4.4rem)/1.02 Rubik,sans-serif;margin:0 0 18px;lette
 /* body */
 main{max-width:640px;margin:0 auto;padding:64px 24px 24px}
 h2{font:900 1.9rem/1.2 Rubik,sans-serif;margin:0 0 20px}
-.what{list-style:none;padding:0;margin:0 0 28px}
-.what li{padding:14px 0;border-bottom:2px dotted #e2b3c4}
-.what li:last-child{border:0}
-.what b{color:var(--wrap)}
+.what{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:8px}
+.what li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;white-space:nowrap;background:var(--paper);padding:14px 22px;border-radius:12px;
+  -webkit-mask:radial-gradient(circle 8px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 8px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.what b{color:var(--wrap);font-size:1.1rem}
+.what span{color:var(--soft);font-size:1rem}
 .how{padding-inline-start:1.3em;margin:0 0 20px}
 .how li{padding:6px 0}
 .how li::marker{font:900 1.2rem Rubik,sans-serif;color:var(--wrap)}
@@ -137,13 +139,7 @@ details .btn{margin-top:8px}
 <main>
 
   <h2>מה תראו</h2>
-  <ul class="what">
-    <li><b>הסכום הכולל</b> של כל המתנות, וכמה ממנו פג ב-90 הימים הקרובים.</li>
-    <li><b>מה נגמר קודם</b>, למעלה ברשימה, עם ספירת ימים.</li>
-    <li><b>קוד המימוש</b> של כל מתנה, חבוי עד שלוחצים, עם העתקה.</li>
-    <li><b>איזה שוברים לממש</b> כשמכניסים סכום קנייה, מהקרוב לפוג.</li>
-    <li><b>איפה לקנות מוצר</b>: כותבים "מכונת קפה" ומקבלים חנויות שמכבדות את המתנות.</li>
-  </ul>
+  <ul class="what"><li><b>סכום כולל</b><span>וכמה פג בקרוב</span></li><li><b>לפי תוקף</b><span>מה נגמר קודם</span></li><li><b>קוד מימוש</b><span>חבוי, עם העתקה</span></li><li><b>סכום קנייה</b><span>אילו שוברים לממש</span></li><li><b>חיפוש מוצר</b><span>איפה אפשר לקנות</span></li></ul>
   <div class="car" tabindex="0" aria-label="צילומי מסך מהדוח"><figure><img src="assets/screens/1.webp?v=4" width="585" height="1140" loading="lazy" alt="הסכום הכולל וכל המתנות"><figcaption>הסכום הכולל וכל המתנות</figcaption></figure><figure><img src="assets/screens/2.webp?v=4" width="585" height="1140" loading="lazy" alt="קוד המימוש בלחיצה"><figcaption>קוד המימוש בלחיצה</figcaption></figure><figure><img src="assets/screens/3.webp?v=4" width="585" height="1140" loading="lazy" alt="אילו שוברים לממש"><figcaption>אילו שוברים לממש</figcaption></figure><figure><img src="assets/screens/4.webp?v=4" width="585" height="1140" loading="lazy" alt="איפה לקנות מוצר"><figcaption>איפה לקנות מוצר</figcaption></figure></div>
   <section id="install" class="install">
     <h2>התקנה</h2>
