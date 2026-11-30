@@ -17,7 +17,7 @@
   cover.id = KEY;
   cover.dir = 'rtl';
   cover.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#fff;color:#222;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:16px system-ui,sans-serif';
-  cover.innerHTML = '<style>@keyframes bmspin{to{transform:rotate(360deg)}}</style><div style="width:44px;height:44px;border:4px solid #f3c1d2;border-top-color:#e8195a;border-radius:50%;animation:bmspin .8s linear infinite"></div><b style="font-size:18px">אוסף את המתנות שלך…</b><div data-n style="color:#666">רגע אחד</div>';
+  cover.innerHTML = '<style>@keyframes bmspin{to{transform:rotate(360deg)}}</style><div style="width:44px;height:44px;border:4px solid #e9bccb;border-top-color:#cc1457;border-radius:50%;animation:bmspin .8s linear infinite"></div><b style="font-size:18px">אוסף את המתנות שלך…</b><div data-n style="color:#666">רגע אחד</div>';
   document.body.appendChild(cover);
   const progress = t => { cover.querySelector('[data-n]').textContent = t; };
 
@@ -98,54 +98,54 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const short = n => n.split(/\s+-\s*|-\s+/)[0] || n; /* "BUYME ALL - מגוון אדיר…" → "BUYME ALL" */
   const badge = n => (short(n).replace(/^buyme\s*/i, '').split(/\s+/)[0] || 'BUYME').slice(0, 5).toUpperCase();
-  const tint = n => ['#1d1320', '#5aa9e6', '#7a9e7e', '#c77d3a', '#8e6bbf', '#d0576b'][[...short(n)].reduce((h, c) => h + c.charCodeAt(0), 0) % 6];
+  const tint = n => ['#2b0718', '#5aa9e6', '#7a9e7e', '#c77d3a', '#8e6bbf', '#d0576b'][[...short(n)].reduce((h, c) => h + c.charCodeAt(0), 0) % 6];
   const valid = list.filter(v => { const d = daysOf(v); return d === null || d >= 0; });
   const total = valid.reduce((s, v) => s + v.balance, 0);
   const soon = valid.filter(v => { const d = daysOf(v); return d !== null && d <= 90; }), soonSum = soon.reduce((s, v) => s + v.balance, 0);
   const types = [...new Map(list.map(v => [v.supplierId || short(v.name), short(v.name)])).entries()];
-  const cbtn = 'padding:3px 9px;border:1.5px solid #e8195a;border-radius:8px;background:#fff;color:#e8195a;font:700 12px system-ui;direction:ltr;cursor:pointer';
+  const cbtn = 'padding:3px 9px;border:1.5px solid #cc1457;border-radius:8px;background:#fff;color:#cc1457;font:700 12px system-ui;direction:ltr;cursor:pointer';
   const box = document.createElement('div');
   box.id = KEY;
   box.dir = 'rtl';
-  box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#f6f3f5;color:#1d1320;overflow:auto;-webkit-overflow-scrolling:touch';
+  box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#fdf0f4;color:#2b0718;overflow:auto;-webkit-overflow-scrolling:touch';
   const S = '#' + KEY;
   box.innerHTML = `<style>
     ${S},${S} *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;letter-spacing:normal}
     ${S} button{cursor:pointer;margin:0}
-    ${S} .bt-top{background:linear-gradient(135deg,#e8195a,#ff8a28);color:#fff;padding:14px 16px 46px}
+    ${S} .bt-top{background:linear-gradient(90deg,transparent 24%,#ffc531 24%,#ffc531 calc(24% + 12px),transparent 0),#cc1457;color:#fff;padding:14px 16px 46px}
     ${S} .bt-row{display:flex;align-items:center;gap:8px}
     ${S} .bt-brand{flex:1;font:800 17px system-ui}
     ${S} .bt-x{width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:17px}
     ${S} .bt-sub{font-size:12px;opacity:.85}
     ${S} .bt-total{margin:-36px 12px 0;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(232,25,90,.12);display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
-    ${S} .bt-total small{display:block;color:#6b5f68;font-size:12px}
+    ${S} .bt-total small{display:block;color:#7a4a5e;font-size:12px}
     ${S} .bt-sum{font:800 28px system-ui;letter-spacing:-.5px}
-    ${S} .bt-soon{background:#fff0f4;color:#c2134b;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+    ${S} .bt-soon{background:#fbe3ea;color:#a80f47;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
     ${S} .bt-card{background:#fff;border-radius:14px;padding:12px;margin:10px 12px 0}
     ${S} .bt-card label{display:block;font-weight:700;font-size:14px}
-    ${S} .bt-hint{font-size:12px;color:#8a7f87;font-weight:400}
-    ${S} .bt-card input{display:block;width:100%;margin:8px 0 0;padding:10px 12px;font:16px system-ui;border:1.5px solid #eadde3;border-radius:10px;background:#fbf9fa;color:#1d1320;-webkit-appearance:none}
-    ${S} .bt-card input:focus{outline:2px solid #e8195a;border-color:#e8195a}
+    ${S} .bt-hint{font-size:12px;color:#9a7686;font-weight:400}
+    ${S} .bt-card input{display:block;width:100%;margin:8px 0 0;padding:10px 12px;font:16px system-ui;border:1.5px solid #e9bccb;border-radius:10px;background:#fdf0f4;color:#2b0718;-webkit-appearance:none}
+    ${S} .bt-card input:focus{outline:2px solid #cc1457;border-color:#cc1457}
     ${S} [data-out]:not(:empty){margin-top:8px}
     ${S} .bt-tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 12px 8px;padding-bottom:2px}
-    ${S} .bt-tab{flex:none;border:0;border-radius:999px;padding:6px 12px;font:600 12px system-ui;background:#fff;color:#6b5f68}
-    ${S} .bt-tab.on{background:#1d1320;color:#fff}
+    ${S} .bt-tab{flex:none;border:0;border-radius:999px;padding:6px 12px;font:600 12px system-ui;background:#fff;color:#7a4a5e}
+    ${S} .bt-tab.on{background:#2b0718;color:#fff}
     ${S} .bt-list{display:grid;gap:6px;margin:0 12px 16px}
     ${S} .bt-g{background:#fff;border-radius:12px;padding:10px 12px}
     ${S} .bt-gr{display:flex;align-items:center;gap:10px}
     ${S} .bt-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:800 10px system-ui;color:#fff;flex:none}
     ${S} .bt-mid{flex:1;min-width:0}
-    ${S} .bt-nm{font-weight:700;color:#1d1320;text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    ${S} .bt-ex{display:flex;gap:6px;align-items:center;font-size:12px;color:#6b5f68;flex-wrap:wrap}
+    ${S} .bt-nm{font-weight:700;color:#2b0718;text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    ${S} .bt-ex{display:flex;gap:6px;align-items:center;font-size:12px;color:#7a4a5e;flex-wrap:wrap}
     ${S} .bt-chip{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
-    ${S} .bt-red{background:#ffe3e9;color:#c2134b}${S} .bt-amb{background:#fff3d6;color:#9a6400}${S} .bt-grn{background:#e6f4ea;color:#2e7d4f}${S} .bt-gry{background:#eee;color:#777}
+    ${S} .bt-red{background:#fbe3ea;color:#a80f47}${S} .bt-amb{background:#ffc531;color:#2b0718}${S} .bt-grn{background:#e6f4ea;color:#2e7d4f}${S} .bt-gry{background:#eee;color:#777}
     ${S} .bt-amt{font:800 15px system-ui;white-space:nowrap}
-    ${S} .bt-code{border:1.5px solid #e8195a;color:#e8195a;background:#fff;border-radius:8px;font:700 12px system-ui;padding:5px 10px;flex:none}
-    ${S} .bt-reveal{margin-top:8px;display:flex;align-items:center;gap:8px;background:#fff0f4;border-radius:10px;padding:8px 10px}
-    ${S} .bt-reveal span{flex:1;font:700 16px ui-monospace,Menlo,monospace;direction:ltr;text-align:left;letter-spacing:1px;word-break:break-all;color:#1d1320}
-    ${S} .bt-copy{border:0;background:#e8195a;color:#fff;border-radius:8px;font:700 12px system-ui;padding:6px 10px}
-    ${S} .bt-empty{color:#6b5f68;text-align:center;padding:20px}
-    ${S} .bt-foot{font-size:12px;color:#8a7f87;text-align:center;margin:0 12px 24px}
+    ${S} .bt-code{border:1.5px solid #cc1457;color:#cc1457;background:#fff;border-radius:8px;font:700 12px system-ui;padding:5px 10px;flex:none}
+    ${S} .bt-reveal{margin-top:8px;display:flex;align-items:center;gap:8px;background:#fbe3ea;border-radius:10px;padding:8px 10px}
+    ${S} .bt-reveal span{flex:1;font:700 16px ui-monospace,Menlo,monospace;direction:ltr;text-align:left;letter-spacing:1px;word-break:break-all;color:#2b0718}
+    ${S} .bt-copy{border:0;background:#cc1457;color:#fff;border-radius:8px;font:700 12px system-ui;padding:6px 10px}
+    ${S} .bt-empty{color:#7a4a5e;text-align:center;padding:20px}
+    ${S} .bt-foot{font-size:12px;color:#9a7686;text-align:center;margin:0 12px 24px}
   </style>
   <div class="bt-top"><div class="bt-row"><div class="bt-brand">BUYME Tracker</div><button class="bt-x" data-a="close" aria-label="סגור">✕</button></div><div class="bt-sub">לחיצה על ✕ חוזרת לאתר</div></div>
   <div class="bt-total"><div><small>סה"כ בתוקף</small><div class="bt-sum">${ils(total)}</div><small>ב-<b>${valid.length}</b> שוברים</small></div>${soon.length ? `<span class="bt-soon">${ils(soonSum)} יפוג ב-90 יום</span>` : ''}</div>
@@ -193,7 +193,7 @@
     const MIN = 10, small = live.filter(v => v.balance < MIN); /* not worth reading out a code for a few agorot */
     for (const v of live) { if (v.balance < MIN) continue; if (left <= 0) break; const take = Math.min(v.balance, left); use.push({ v, take }); left = Math.round((left - take) * 100) / 100; }
     const short = n => n.split(/\s+-\s*|-\s+/)[0] || n; /* "BUYME ALL - מגוון אדיר…" → "BUYME ALL" */
-    payOut.innerHTML = `<div style="background:#fff2f6;border-radius:10px;padding:6px 10px">${use.map(({ v, take }) => `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f3d2dd"><div style="flex:1;min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(short(v.name))}</div><div style="font-size:13px;color:#666">${take < v.balance ? `₪${take.toLocaleString('he-IL')} מתוך ${ils(v.balance)}` : ils(take)}${v.expiry ? ` · עד ${v.expiry.split('-').reverse().join('/')}` : ''}</div></div>${v.code ? `<button data-a="code" data-i="${list.indexOf(v)}" style="${cbtn};flex:none">הצג</button>` : ''}</div>`).join('')}<b style="display:block;margin-top:6px">${left > 0 ? `חסרים ${ils(left)}` : use.length === 1 ? `שובר אחד מכסה את ${ils(want)}` : `${use.length} שוברים מכסים את ${ils(want)}`}</b><div style="color:#888;font-size:12px">כדאי לוודא שהשוברים מתקבלים בחנות, ולפעמים יש הגבלה על מספר השוברים בקנייה.</div>${small.length ? `<div style="color:#888;font-size:12px;margin-top:4px;padding-top:4px;border-top:1px dashed #f3d2dd">לא כללתי ${small.length === 1 ? 'שובר אחד' : small.length + ' שוברים'} עם פחות מ-₪${MIN} (${ils(Math.round(small.reduce((a, v) => a + v.balance, 0) * 100) / 100)} בסך הכל). ${small.length === 1 ? 'הוא עדיין מופיע' : 'הם עדיין מופיעים'} ברשימה למטה.</div>` : ''}</div>`;
+    payOut.innerHTML = `<div style="background:#fbe3ea;border-radius:10px;padding:6px 10px">${use.map(({ v, take }) => `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #e9bccb"><div style="flex:1;min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(short(v.name))}</div><div style="font-size:13px;color:#666">${take < v.balance ? `₪${take.toLocaleString('he-IL')} מתוך ${ils(v.balance)}` : ils(take)}${v.expiry ? ` · עד ${v.expiry.split('-').reverse().join('/')}` : ''}</div></div>${v.code ? `<button data-a="code" data-i="${list.indexOf(v)}" style="${cbtn};flex:none">הצג</button>` : ''}</div>`).join('')}<b style="display:block;margin-top:6px">${left > 0 ? `חסרים ${ils(left)}` : use.length === 1 ? `שובר אחד מכסה את ${ils(want)}` : `${use.length} שוברים מכסים את ${ils(want)}`}</b><div style="color:#888;font-size:12px">כדאי לוודא שהשוברים מתקבלים בחנות, ולפעמים יש הגבלה על מספר השוברים בקנייה.</div>${small.length ? `<div style="color:#888;font-size:12px;margin-top:4px;padding-top:4px;border-top:1px dashed #e9bccb">לא כללתי ${small.length === 1 ? 'שובר אחד' : small.length + ' שוברים'} עם פחות מ-₪${MIN} (${ils(Math.round(small.reduce((a, v) => a + v.balance, 0) * 100) / 100)} בסך הכל). ${small.length === 1 ? 'הוא עדיין מופיע' : 'הם עדיין מופיעים'} ברשימה למטה.</div>` : ''}</div>`;
   };
 
   /* where can I buy X: BuyMe's public list of businesses that accept each card type */
@@ -251,7 +251,7 @@
       const safe = u => /^https:\/\//.test(u || '') ? u : null;
       const row = ({ b, cards }) => {
         const mine = live.filter(v => cards.has(v.supplierId || 13438757)), sum = mine.reduce((s, v) => s + v.balance, 0), link = safe(b.siteLink || b.siteAddress);
-        return `<div style="padding:6px 0;border-bottom:1px solid #e6e6e6"><b>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" style="color:#e8195a">${esc(b.title)}</a>` : esc(b.title)}</b> <span style="color:#666;font-size:13px">${b.online_redeem ? '· גם באונליין' : '· בחנות'}${b.siteSlogan ? ' · ' + esc(b.siteSlogan) : ''}</span><div style="font-size:13px;color:#444">יש לך כאן ${ils(Math.round(sum * 100) / 100)} ב-${mine.length} שוברים</div></div>`;
+        return `<div style="padding:6px 0;border-bottom:1px solid #e6e6e6"><b>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" style="color:#cc1457">${esc(b.title)}</a>` : esc(b.title)}</b> <span style="color:#666;font-size:13px">${b.online_redeem ? '· גם באונליין' : '· בחנות'}${b.siteSlogan ? ' · ' + esc(b.siteSlogan) : ''}</span><div style="font-size:13px;color:#444">יש לך כאן ${ils(Math.round(sum * 100) / 100)} ב-${mine.length} שוברים</div></div>`;
       };
       const box = l => `<div style="background:#f7f7f7;border-radius:10px;padding:6px 10px;margin-top:4px">${l.map(row).join('')}</div>`;
       const group = (title, l, open) => l.length ? `<details${open ? ' open' : ''} style="margin-top:8px"><summary style="font-size:14px;font-weight:600;cursor:pointer">${title} (${l.length})</summary>${box(l.slice(0, 12))}</details>` : '';

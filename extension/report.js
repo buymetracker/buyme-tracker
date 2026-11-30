@@ -62,7 +62,7 @@ async function refresh() {
 
 const short = n => n.split(/\s+-\s*|-\s+/)[0] || n; // "BUYME ALL - מגוון אדיר…" → "BUYME ALL"
 const badge = n => (short(n).replace(/^buyme\s*/i, '').split(/\s+/)[0] || 'BUYME').slice(0, 5).toUpperCase();
-const tint = n => ['#1d1320', '#5aa9e6', '#7a9e7e', '#c77d3a', '#8e6bbf', '#d0576b'][[...short(n)].reduce((h, c) => h + c.charCodeAt(0), 0) % 6];
+const tint = n => ['#2b0718', '#5aa9e6', '#7a9e7e', '#c77d3a', '#8e6bbf', '#d0576b'][[...short(n)].reduce((h, c) => h + c.charCodeAt(0), 0) % 6];
 const mk = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
 let tabKey = 'all';
 
