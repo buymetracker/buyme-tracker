@@ -1,0 +1,8 @@
+{
+  "name": "buyme-tracker",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/tracker.js --minify --target=chrome70 --charset=utf8 --outfile=t.js"
+  },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}
