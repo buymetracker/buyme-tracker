@@ -64,7 +64,7 @@ h1{font:900 clamp(2.6rem,7vw,4.4rem)/1.02 Rubik,sans-serif;margin:0 0 18px;lette
 /* body */
 main{max-width:640px;margin:0 auto;padding:64px 24px 24px}
 h2{font:900 1.9rem/1.2 Rubik,sans-serif;margin:0 0 20px}
-.what{list-style:none;padding:0;margin:0 0 64px}
+.what{list-style:none;padding:0;margin:0 0 28px}
 .what li{padding:14px 0;border-bottom:2px dotted #e2b3c4}
 .what li:last-child{border:0}
 .what b{color:var(--wrap)}
@@ -78,6 +78,11 @@ html{scroll-behavior:smooth}
 footer{text-align:center;color:var(--soft);font-size:.95rem;padding:0 24px 40px}
 
 
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px 64px;padding:4px 24px 12px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car figure{flex:0 0 62%;max-width:240px;margin:0;scroll-snap-align:center}
+.car img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid var(--ink);background:#fff;box-shadow:0 10px 24px #4a002033}
+.car figcaption{text-align:center;font:700 .95rem Rubik,sans-serif;margin-top:10px}
 /* install */
 .install{margin:0 0 72px}
 .codebox{background:var(--paper);border-radius:14px;padding:20px;margin:0 0 10px;box-shadow:0 2px 0 #e9bccb}
@@ -139,6 +144,7 @@ details .btn{margin-top:8px}
     <li><b>איזה שוברים לממש</b> כשמכניסים סכום קנייה, מהקרוב לפוג.</li>
     <li><b>איפה לקנות מוצר</b>: כותבים "מכונת קפה" ומקבלים חנויות שמכבדות את המתנות.</li>
   </ul>
+  <div class="car" tabindex="0" aria-label="צילומי מסך מהדוח"><figure><img src="assets/screens/1.webp" width="585" height="1140" loading="lazy" alt="הסכום הכולל וכל המתנות"><figcaption>הסכום הכולל וכל המתנות</figcaption></figure><figure><img src="assets/screens/2.webp" width="585" height="1140" loading="lazy" alt="קוד המימוש בלחיצה"><figcaption>קוד המימוש בלחיצה</figcaption></figure><figure><img src="assets/screens/3.webp" width="585" height="1140" loading="lazy" alt="אילו שוברים לממש"><figcaption>אילו שוברים לממש</figcaption></figure><figure><img src="assets/screens/4.webp" width="585" height="1140" loading="lazy" alt="איפה לקנות מוצר"><figcaption>איפה לקנות מוצר</figcaption></figure></div>
   <section id="install" class="install">
     <h2>התקנה</h2>
     <div class="codebox">
