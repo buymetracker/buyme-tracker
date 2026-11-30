@@ -124,7 +124,7 @@
     ${S} .bt-card{background:#fff;border-radius:14px;padding:12px;margin:10px 12px 0}
     ${S} .bt-card label{display:block;font-weight:700;font-size:14px}
     ${S} .bt-hint{font-size:12px;color:#9a7686;font-weight:400}
-    ${S} .bt-card input{display:block;width:100%;margin:8px 0 0;padding:10px 12px;font:16px system-ui;border:1.5px solid #e9bccb;border-radius:10px;background:#fdf0f4;color:#2b0718;-webkit-appearance:none}
+    ${S} .bt-card input{display:block;width:100%;margin:8px 0 0;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;border:1.5px solid #e9bccb;border-radius:10px;background:#fdf0f4;color:#2b0718;-webkit-appearance:none}
     ${S} .bt-card input:focus{outline:2px solid #cc1457;border-color:#cc1457}
     ${S} [data-out]:not(:empty){margin-top:8px}
     ${S} .bt-tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 12px 8px;padding-bottom:2px}
