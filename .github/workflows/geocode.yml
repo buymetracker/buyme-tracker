@@ -1,0 +1,18 @@
+name: Update business locations
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 0"   # Sundays 03:17 UTC
+permissions:
+  contents: write
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/geocode.py
+      - run: |
+          git config user.name buymetracker
+          git config user.email buymetracker@users.noreply.github.com
+          git add geo.json tools/geo-cache.json
+          git diff --cached --quiet || (git commit -m "Update business locations" && git push)
