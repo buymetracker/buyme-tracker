@@ -82,6 +82,11 @@ footer{text-align:center;color:var(--soft);font-size:.95rem;padding:0 24px 40px}
 
 .car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px 64px;padding:4px 24px 12px;scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
+.carw{position:relative}
+.cb{display:none;position:absolute;top:42%;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--wrap);color:var(--paper);font:900 1.6rem/1 Rubik,sans-serif;direction:ltr;cursor:pointer;box-shadow:0 4px 12px #4a002040}
+.cb.prev{right:-8px}.cb.next{left:-8px}
+.cb[disabled]{opacity:.3;cursor:default}
+@media (hover:hover),(min-width:700px){.cb{display:block}}
 .car figure{flex:0 0 62%;max-width:240px;margin:0;scroll-snap-align:center}
 .car img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid var(--ink);background:#fff;box-shadow:0 10px 24px #4a002033}
 .car figcaption{text-align:center;font:700 .95rem Rubik,sans-serif;margin-top:10px}
@@ -140,7 +145,7 @@ details .btn{margin-top:8px}
 
   <h2>מה תראו</h2>
   <ul class="what"><li><b>סכום כולל</b><span>וכמה פג בקרוב</span></li><li><b>לפי תוקף</b><span>מה נגמר קודם</span></li><li><b>קוד מימוש</b><span>חבוי, עם העתקה</span></li><li><b>סכום קנייה</b><span>אילו שוברים לממש</span></li><li><b>חיפוש מוצר</b><span>איפה אפשר לקנות</span></li></ul>
-  <div class="car" tabindex="0" aria-label="צילומי מסך מהדוח"><figure><img src="assets/screens/1.webp?v=4" width="585" height="1140" loading="lazy" alt="הסכום הכולל וכל המתנות"><figcaption>הסכום הכולל וכל המתנות</figcaption></figure><figure><img src="assets/screens/2.webp?v=4" width="585" height="1140" loading="lazy" alt="קוד המימוש בלחיצה"><figcaption>קוד המימוש בלחיצה</figcaption></figure><figure><img src="assets/screens/3.webp?v=4" width="585" height="1140" loading="lazy" alt="אילו שוברים לממש"><figcaption>אילו שוברים לממש</figcaption></figure><figure><img src="assets/screens/4.webp?v=4" width="585" height="1140" loading="lazy" alt="איפה לקנות מוצר"><figcaption>איפה לקנות מוצר</figcaption></figure></div>
+  <div class="carw"><button class="cb prev" aria-label="הקודם">›</button><button class="cb next" aria-label="הבא">‹</button><div class="car" tabindex="0" aria-label="צילומי מסך מהדוח"><figure><img src="assets/screens/1.webp?v=4" width="585" height="1140" loading="lazy" alt="הסכום הכולל וכל המתנות"><figcaption>הסכום הכולל וכל המתנות</figcaption></figure><figure><img src="assets/screens/2.webp?v=4" width="585" height="1140" loading="lazy" alt="קוד המימוש בלחיצה"><figcaption>קוד המימוש בלחיצה</figcaption></figure><figure><img src="assets/screens/3.webp?v=4" width="585" height="1140" loading="lazy" alt="אילו שוברים לממש"><figcaption>אילו שוברים לממש</figcaption></figure><figure><img src="assets/screens/4.webp?v=4" width="585" height="1140" loading="lazy" alt="איפה לקנות מוצר"><figcaption>איפה לקנות מוצר</figcaption></figure></div></div>
   <section id="install" class="install">
     <h2>התקנה</h2>
     <div class="codebox">
@@ -222,6 +227,13 @@ const SHOTS={
 for(const d of document.querySelectorAll("[data-shot]"))d.innerHTML=d.dataset.shot.split(" ").map(k=>SHOTS[k]||"").join("");
 for(const b of document.querySelectorAll("[data-copy]")){const t=b.textContent;b.onclick=async()=>{const c=document.getElementById(b.dataset.copy);
  try{await navigator.clipboard.writeText(c.value);b.textContent="הועתק ✓"}catch{c.select();b.textContent="סמנו והעתיקו"}setTimeout(()=>b.textContent=t,2500)}}
-}</script>
+}
+{const c=document.querySelector('.car'),p=document.querySelector('.cb.prev'),n=document.querySelector('.cb.next');
+ const step=()=>c.querySelector('figure').offsetWidth+14;
+ /* RTL: scrollLeft runs from 0 down to -(max) */
+ const upd=()=>{const max=c.scrollWidth-c.clientWidth,x=Math.abs(c.scrollLeft);p.disabled=x<4;n.disabled=x>max-4};
+ p.onclick=()=>c.scrollBy({left:step(),behavior:'smooth'});n.onclick=()=>c.scrollBy({left:-step(),behavior:'smooth'});
+ c.addEventListener('scroll',upd,{passive:true});upd();}
+</script>
 </body>
 </html>
