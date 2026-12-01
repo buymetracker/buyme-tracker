@@ -16,7 +16,9 @@
   const cover = document.createElement('div');
   cover.id = KEY;
   cover.dir = 'rtl';
-  cover.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#fff;color:#222;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:16px system-ui,sans-serif';
+  /* on a computer, show it as a phone-width panel at the side instead of covering the whole screen */
+  const PANEL = (innerWidth >= 700 ? 'top:16px;right:16px;bottom:16px;left:auto;width:430px;border-radius:18px;box-shadow:0 18px 50px rgba(43,7,24,.35);' : 'inset:0;');
+  cover.style.cssText = 'position:fixed;' + PANEL + 'z-index:2147483647;background:#fff;color:#222;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:16px system-ui,sans-serif';
   cover.innerHTML = '<style>@keyframes bmspin{to{transform:rotate(360deg)}}</style><div style="width:44px;height:44px;border:4px solid #e9bccb;border-top-color:#cc1457;border-radius:50%;animation:bmspin .8s linear infinite"></div><b style="font-size:18px">אוסף את המתנות שלך…</b><div data-n style="color:#666">רגע אחד</div>';
   document.body.appendChild(cover);
   const progress = t => { cover.querySelector('[data-n]').textContent = t; };
@@ -107,7 +109,7 @@
   const box = document.createElement('div');
   box.id = KEY;
   box.dir = 'rtl';
-  box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#fdf0f4;color:#2b0718;overflow:auto;-webkit-overflow-scrolling:touch';
+  box.style.cssText = 'position:fixed;' + PANEL + 'z-index:2147483647;background:#fdf0f4;color:#2b0718;overflow:auto;-webkit-overflow-scrolling:touch';
   const S = '#' + KEY;
   box.innerHTML = `<style>
     ${S},${S} *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;letter-spacing:normal}
