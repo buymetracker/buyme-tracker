@@ -165,6 +165,14 @@
     ${S} .bt-pb a{font:700 13px system-ui;border:1.5px solid #cc1457;color:#cc1457;border-radius:8px;padding:4px 12px;text-decoration:none}
     ${S} .bt-pb a.w{background:#cc1457;color:#fff}
     ${S} .bt-more{border:0;background:none;color:#cc1457;font:700 14px system-ui;padding:10px 0 2px}
+    ${S} .bt-vw{display:flex;gap:6px;margin:8px 0 2px}
+    ${S} .bt-vw button{border:1.5px solid #e9bccb;background:#fff;border-radius:8px;padding:4px 12px;font:700 13px system-ui;color:#7a4a5e}
+    ${S} .bt-vw button.on{background:#2b0718;border-color:#2b0718;color:#fff}
+    ${S} .bt-map{position:relative;height:380px;border-radius:14px;overflow:hidden;margin-top:6px;z-index:0;direction:ltr;background:#eeeae6}
+    ${S} .bt-mapc{position:absolute;inset:0}
+    ${S} .bt-me{position:absolute;right:10px;top:10px;z-index:500;width:38px;height:38px;border:0;border-radius:10px;background:#fff;box-shadow:0 2px 8px #0003;color:#2f80ed;font-size:20px}
+    ${S} .bt-pop{position:absolute;left:10px;right:10px;bottom:22px;z-index:500;direction:rtl;background:#fff;border-radius:14px;padding:2px 14px;box-shadow:0 6px 20px #0003}
+    ${S} .bt-pop .bt-p{border-top:0}
     ${S} .bt-empty{color:#7a4a5e;text-align:center;padding:20px}
     ${S} .bt-foot{font-size:12px;color:#9a7686;text-align:center;margin:0 12px 24px}
   </style>
@@ -202,7 +210,7 @@
     }
     if (a === 'copy') (navigator.clipboard ? navigator.clipboard.writeText(list[+b.dataset.i].code) : Promise.reject()).then(() => { b.textContent = 'הועתק ✓'; }, () => {});
     if (a === 'fold') { const body = box.querySelector('[data-body="near"]'), open = body.hidden; body.hidden = !open; b.setAttribute('aria-expanded', open); if (open && !nst.started) { nst.started = true; drawNear().catch(nearErr); } }
-    if (a === 'nm' || a === 'cat' || a === 'more') nearClick(b);
+    if (['nm', 'cat', 'more', 'vw', 'me'].includes(a)) nearClick(b);
     if (a === 'code') { const open = b.dataset.open === '1'; b.dataset.open = open ? '' : '1'; b.textContent = open ? 'הצג' : list[+b.dataset.i].code; b.style.fontFamily = open ? '' : 'ui-monospace,monospace'; }
   };
   document.body.appendChild(box);
@@ -289,7 +297,7 @@
      once a week in our repo (geo.json), so the user's location never leaves the phone. */
   const GEO = 'https://buymetracker.github.io/buyme-tracker/geo.json';
   const nearOut = box.querySelector('[data-out="near"]');
-  const nst = { mode: 'reg', region: null, cat: '', shown: 20, pos: null, geo: null, all: null };
+  const nst = { mode: 'reg', view: 'map', region: null, cat: '', shown: 20, pos: null, geo: null, all: null, map: null, lf: null };
   const allBrands = async () => nst.all ??= (async () => { const m = new Map(); for (const list of await Promise.all(ids.map(brandsFor))) for (const b of list) m.set(b.id, b); return [...m.values()]; })();
   const catOf = b => ((b.subcategories_on_brands || [])[0] || {}).shortName || ((b.subcategories_on_brands || [])[0] || {}).name || '';
   const regsOf = b => (b.supplier_regions || []).map(r => r.name);
@@ -302,6 +310,29 @@
     const meta = [catOf(b), a || (branches ? 'סניפים באזור' : regsOf(b).includes(ONLINE) ? 'מימוש אונליין' : '')].filter(Boolean).join(' · ');
     const btns = a ? `<a class="w" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Waze</a><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">מפות</a>` : branches ? `<a href="${esc(branches)}" target="_blank" rel="noopener">רשימת סניפים</a>` : site ? `<a href="${esc(site)}" target="_blank" rel="noopener">לאתר</a>` : '';
     return `<div class="bt-p"><div class="bt-ph"><b>${esc(b.title)}</b>${d != null ? `<span class="bt-dist">${ap ? '~' : ''}${fmtKm(d)}</span>` : ''}</div><div class="bt-pm">${esc(meta)}</div>${btns ? `<div class="bt-pb">${btns}</div>` : ''}</div>`;
+  };
+  /* map view: Leaflet is kept in our repo and loaded only when the map is opened; tiles come from OpenStreetMap */
+  const LF = 'https://buymetracker.github.io/buyme-tracker/vendor/leaflet/';
+  const loadLeaflet = () => window.L && window.L.map ? Promise.resolve(window.L) : nst.lf ??= new Promise((ok, no) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = LF + 'leaflet.css'; document.head.appendChild(l);
+    const s = document.createElement('script'); s.src = LF + 'leaflet.js'; s.onload = () => ok(window.L); s.onerror = () => { nst.lf = null; no(new Error('לא הצלחתי לטעון את המפה')); }; document.head.appendChild(s);
+  });
+  const drawMap = async list => {
+    const wrap = nearOut.querySelector('.bt-map'), el = wrap.querySelector('.bt-mapc'), pop = wrap.querySelector('.bt-pop');
+    const L = await loadLeaflet();
+    const map = nst.map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: false }).setView(nst.pos, 15);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+    L.control.attribution({ prefix: false }).addAttribution('&copy; OpenStreetMap').addTo(map);
+    L.circleMarker(nst.pos, { radius: 8, color: '#fff', weight: 3, fillColor: '#2f80ed', fillOpacity: 1 }).addTo(map);
+    L.circle(nst.pos, { radius: 60, stroke: false, fillColor: '#2f80ed', fillOpacity: .15 }).addTo(map);
+    const base = { radius: 8, color: '#fff', weight: 2.5, fillColor: '#cc1457', fillOpacity: 1 }, hot = { radius: 12, color: '#cc1457', weight: 3.5, fillColor: '#ffc531', fillOpacity: 1 };
+    let sel = null;
+    for (const { b, d, ap } of list) {
+      const m = L.circleMarker(nst.geo[b.id].slice(0, 2), base).addTo(map);
+      m.on('click', e => { L.DomEvent.stopPropagation(e); if (sel) sel.setStyle(base); sel = m.setStyle(hot); m.bringToFront(); pop.innerHTML = place(b, d, ap); pop.hidden = false; });
+    }
+    map.on('click', () => { if (sel) sel.setStyle(base); sel = null; pop.hidden = true; });
+    setTimeout(() => map.invalidateSize(), 50);
   };
   const nearErr = e => { nearOut.innerHTML = '<div class="bt-cnt">משהו השתבש (' + esc(String(e && e.message || e)) + ').</div>'; };
   const drawNear = async () => {
@@ -342,10 +373,15 @@
     const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
     if (nst.cat && !top.includes(nst.cat)) nst.cat = '';
     const list = nst.cat ? pool.filter(({ b }) => catOf(b) === nst.cat) : pool;
-    nearOut.innerHTML = head + `<div class="bt-cats">${['', ...top].map(c => `<button class="bt-cat${c === nst.cat ? ' on' : ''}" data-a="cat" data-c="${esc(c)}">${c ? esc(c) : 'הכל'}</button>`).join('')}</div>`
-      + `<div class="bt-cnt">${nst.mode === 'near' ? (nst.cat ? esc(nst.cat) + ' לידך' : 'לידך') + ', מהקרוב לרחוק' : `${list.length} עסקים`}</div>`
+    if (nst.map) { nst.map.remove(); nst.map = null; }
+    const isMap = nst.mode === 'near' && nst.view === 'map';
+    const views = nst.mode === 'near' ? `<div class="bt-vw">${[['map', 'מפה'], ['list', 'רשימה']].map(([v, t]) => `<button data-a="vw" data-v="${v}" class="${v === nst.view ? 'on' : ''}">${t}</button>`).join('')}</div>` : '';
+    nearOut.innerHTML = views + head + `<div class="bt-cats">${['', ...top].map(c => `<button class="bt-cat${c === nst.cat ? ' on' : ''}" data-a="cat" data-c="${esc(c)}">${c ? esc(c) : 'הכל'}</button>`).join('')}</div>`
+      + (isMap ? '<div class="bt-map"><div class="bt-mapc"></div><button class="bt-me" data-a="me" aria-label="חזרה למיקום שלי">◎</button><div class="bt-pop" hidden></div></div>' + note
+      : `<div class="bt-cnt">${nst.mode === 'near' ? (nst.cat ? esc(nst.cat) + ' לידך' : 'לידך') + ', מהקרוב לרחוק' : `${list.length} עסקים`}</div>`
       + (list.slice(0, nst.shown).map(({ b, d, ap }) => place(b, d, ap)).join('') || '<div class="bt-cnt">לא נמצאו עסקים.</div>')
-      + (list.length > nst.shown ? `<button class="bt-more" data-a="more">הצג עוד (${list.length - nst.shown})</button>` : '') + note;
+      + (list.length > nst.shown ? `<button class="bt-more" data-a="more">הצג עוד (${list.length - nst.shown})</button>` : '') + note);
+    if (isMap) await drawMap(list);
     const sel = nearOut.querySelector('[data-in="reg"]'); if (sel) sel.onchange = e => { nst.region = e.target.value; nst.shown = 20; drawNear().catch(nearErr); };
   };
   const nearClick = b => {
@@ -353,6 +389,8 @@
     if (a === 'nm') { nst.mode = b.dataset.m; nst.shown = 20; }
     if (a === 'cat') { nst.cat = b.dataset.c; nst.shown = 20; }
     if (a === 'more') nst.shown += 20;
+    if (a === 'vw') nst.view = b.dataset.v;
+    if (a === 'me') { if (nst.map) nst.map.setView(nst.pos, 15); return; }
     drawNear().catch(nearErr);
   };
 })();
