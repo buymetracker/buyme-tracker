@@ -144,6 +144,27 @@
     ${S} .bt-reveal{margin-top:8px;display:flex;align-items:center;gap:8px;background:#fbe3ea;border-radius:10px;padding:8px 10px}
     ${S} .bt-reveal span{flex:1;font:700 16px ui-monospace,Menlo,monospace;direction:ltr;text-align:left;letter-spacing:1px;word-break:break-all;color:#2b0718}
     ${S} .bt-copy{border:0;background:#cc1457;color:#fff;border-radius:8px;font:700 12px system-ui;padding:6px 10px}
+    ${S} .bt-fold{display:flex;width:100%;align-items:center;gap:8px;border:0;background:none;padding:0;text-align:right;color:#2b0718;font:inherit}
+    ${S} .bt-fold>span{flex:1}${S} .bt-fold b{display:block;font-size:14px;font-weight:700}${S} .bt-fold .bt-hint{display:block}
+    ${S} .bt-fold i{font-style:normal;color:#cc1457;font-size:16px;transition:transform .2s}
+    ${S} .bt-fold[aria-expanded="true"] i{transform:rotate(180deg)}
+    ${S} .bt-seg{display:flex;background:#fbe3ea;border-radius:12px;padding:3px;margin-top:8px}
+    ${S} .bt-seg button{flex:1;border:0;background:none;border-radius:10px;padding:8px;font:700 14px system-ui;color:#7a4a5e}
+    ${S} .bt-seg button.on{background:#cc1457;color:#fff}
+    ${S} .bt-sel{display:block;width:100%;margin:8px 0 0;padding:10px 12px;font:inherit;font-size:16px;border:1.5px solid #e9bccb;border-radius:10px;background:#fdf0f4;color:#2b0718}
+    ${S} .bt-cats{display:flex;gap:6px;overflow-x:auto;margin:8px 0 4px;padding-bottom:2px}
+    ${S} .bt-cat{flex:none;border:1px solid #e9bccb;border-radius:999px;padding:5px 11px;font:600 12px system-ui;background:#fdf0f4;color:#7a4a5e}
+    ${S} .bt-cat.on{background:#2b0718;border-color:#2b0718;color:#fff}
+    ${S} .bt-cnt{font-size:12px;color:#7a4a5e;margin:4px 0}
+    ${S} .bt-p{padding:10px 0;border-top:1px solid #f3dde5}
+    ${S} .bt-ph{display:flex;align-items:flex-start;gap:8px}
+    ${S} .bt-ph b{flex:1;font-weight:700}
+    ${S} .bt-pm{font-size:13px;color:#7a4a5e}
+    ${S} .bt-dist{background:#ffc531;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+    ${S} .bt-pb{display:flex;gap:6px;margin-top:6px}
+    ${S} .bt-pb a{font:700 13px system-ui;border:1.5px solid #cc1457;color:#cc1457;border-radius:8px;padding:4px 12px;text-decoration:none}
+    ${S} .bt-pb a.w{background:#cc1457;color:#fff}
+    ${S} .bt-more{border:0;background:none;color:#cc1457;font:700 14px system-ui;padding:10px 0 2px}
     ${S} .bt-empty{color:#7a4a5e;text-align:center;padding:20px}
     ${S} .bt-foot{font-size:12px;color:#9a7686;text-align:center;margin:0 12px 24px}
   </style>
@@ -151,6 +172,7 @@
   <div class="bt-total"><div><small>סה"כ בתוקף</small><div class="bt-sum">${ils(total)}</div><small>ב-<b>${valid.length}</b> שוברים</small></div>${soon.length ? `<span class="bt-soon">${ils(soonSum)} יפוג ב-90 יום</span>` : ''}</div>
   <div class="bt-card"><label>סכום הקנייה<div class="bt-hint">רשימת השוברים שיספיקו לקנייה מסודרים לפי תוקף</div><input data-in="pay" type="number" inputmode="decimal" placeholder="סכום בשקלים"></label><div data-out="pay"></div></div>
   <div class="bt-card"><label>מה מחפשים?<div class="bt-hint">נציג חנויות שמקבלות את השוברים שלך ומוכרות את זה</div><input data-in="find" type="search" placeholder="למשל: שואב, מקרר, מסעדה"></label><div data-out="find"></div></div>
+  <div class="bt-card"><button class="bt-fold" data-a="fold" aria-expanded="false"><span><b>איפה לממש</b><span class="bt-hint">עסקים שמכבדים את השוברים שלך</span></span><i>▾</i></button><div data-body="near" hidden><div class="bt-seg"><button data-a="nm" data-m="near">לידי</button><button data-a="nm" data-m="reg" class="on">לפי אזור</button></div><div data-out="near"></div></div></div>
   <div class="bt-tabs">${[['all', 'הכל'], ...types.map(([k, n]) => ['t:' + k, n]), ...(soon.length ? [['soon', 'פגים בקרוב']] : [])].map(([k, n], i) => `<button class="bt-tab${i ? '' : ' on'}" data-a="tab" data-k="${esc(k)}">${esc(n)}</button>`).join('')}</div>
   <div class="bt-list"></div>
   <div class="bt-foot">לחיצה על שם מתנה פותחת אותה ב-BuyMe</div>`;
@@ -179,6 +201,8 @@
       b.textContent = 'הסתר';
     }
     if (a === 'copy') (navigator.clipboard ? navigator.clipboard.writeText(list[+b.dataset.i].code) : Promise.reject()).then(() => { b.textContent = 'הועתק ✓'; }, () => {});
+    if (a === 'fold') { const body = box.querySelector('[data-body="near"]'), open = body.hidden; body.hidden = !open; b.setAttribute('aria-expanded', open); if (open && !nst.started) { nst.started = true; drawNear(); } }
+    if (a === 'nm' || a === 'cat' || a === 'more') nearClick(b);
     if (a === 'code') { const open = b.dataset.open === '1'; b.dataset.open = open ? '' : '1'; b.textContent = open ? 'הצג' : list[+b.dataset.i].code; b.style.fontFamily = open ? '' : 'ui-monospace,monospace'; }
   };
   document.body.appendChild(box);
@@ -259,5 +283,74 @@
         ? `${partial ? '<div style="font-size:12px;color:#888;margin-bottom:4px">לא מצאתי חנות שמתאימה לכל המילים. אלה חנויות שמתאימות לחלק מהן:</div>' : ''}${main.length ? box(main) : '<div style="color:#666">לא מצאתי חנות שמוכרת בדיוק את זה.</div>'}${group(`עוד חנויות בתחום ${esc(field || '')}`, more, true)}${group('מוצרים נלווים', acc, !main.length)}${group('אולי גם', also, false)}`
         : '<div style="color:#666">לא נמצא עסק מתאים. נסה מילה אחרת, למשל "חשמל".</div>';
     }, 400);
+  };
+
+  /* where to redeem: by region, or near me. Addresses are BuyMe's; coordinates for them are prepared
+     once a week in our repo (geo.json), so the user's location never leaves the phone. */
+  const GEO = 'https://buymetracker.github.io/buyme-tracker/geo.json';
+  const nearOut = box.querySelector('[data-out="near"]');
+  const nst = { mode: 'reg', region: null, cat: '', shown: 20, pos: null, geo: null, all: null };
+  const allBrands = async () => nst.all ??= (async () => { const m = new Map(); for (const id of ids) for (const b of await brandsFor(id)) m.set(b.id, b); return [...m.values()]; })();
+  const catOf = b => ((b.subcategories_on_brands || [])[0] || {}).shortName || ((b.subcategories_on_brands || [])[0] || {}).name || '';
+  const regsOf = b => (b.supplier_regions || []).map(r => r.name);
+  const ONLINE = 'מימוש אונליין';
+  const km = (a, b) => { const R = 6371, t = x => x * Math.PI / 180, dl = t(b[0] - a[0]), dn = t(b[1] - a[1]); const h = Math.sin(dl / 2) ** 2 + Math.cos(t(a[0])) * Math.cos(t(b[0])) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  const fmtKm = d => d < 1 ? Math.round(d * 1000 / 50) * 50 + ' מ׳' : (d < 10 ? d.toFixed(1) : Math.round(d)) + ' ק״מ';
+  const safeU = u => /^https:\/\//.test(u || '') ? u : null;
+  const place = (b, d, ap) => { /* ap: only the town is known, so the distance is rough */
+    const a = b.googleMapAddr, q = encodeURIComponent((a && !/^[^,]+$/.test(a) ? '' : b.title + ' ') + (a || '')), branches = safeU(b.siteAddress), site = safeU(b.siteLink);
+    const meta = [catOf(b), a || (branches ? 'סניפים באזור' : regsOf(b).includes(ONLINE) ? 'מימוש אונליין' : '')].filter(Boolean).join(' · ');
+    const btns = a ? `<a class="w" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Waze</a><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">מפות</a>` : branches ? `<a href="${esc(branches)}" target="_blank" rel="noopener">רשימת סניפים</a>` : site ? `<a href="${esc(site)}" target="_blank" rel="noopener">לאתר</a>` : '';
+    return `<div class="bt-p"><div class="bt-ph"><b>${esc(b.title)}</b>${d != null ? `<span class="bt-dist">${ap ? '~' : ''}${fmtKm(d)}</span>` : ''}</div><div class="bt-pm">${esc(meta)}</div>${btns ? `<div class="bt-pb">${btns}</div>` : ''}</div>`;
+  };
+  const drawNear = async () => {
+    box.querySelectorAll('[data-a="nm"]').forEach(x => x.classList.toggle('on', x.dataset.m === nst.mode));
+    nearOut.innerHTML = '<div class="bt-cnt">טוען…</div>';
+    const all = await allBrands();
+    let pool, head = '', note = '';
+    if (nst.mode === 'reg') {
+      const cnt = {}; all.forEach(b => regsOf(b).forEach(r => { cnt[r] = (cnt[r] || 0) + 1; }));
+      const regs = Object.keys(cnt).sort((a, b) => (a === ONLINE) - (b === ONLINE) || cnt[b] - cnt[a]);
+      nst.region ??= regs[0];
+      head = `<select class="bt-sel" data-in="reg">${regs.map(r => `<option${r === nst.region ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select>`;
+      pool = all.filter(b => regsOf(b).includes(nst.region)).map(b => ({ b }));
+      /* single-address places first, then chains, then online */
+      pool.sort((x, y) => (!x.b.googleMapAddr) - (!y.b.googleMapAddr) || (!x.b.siteAddress) - (!y.b.siteAddress));
+    } else {
+      if (!nst.pos) {
+        nearOut.innerHTML = '<div class="bt-cnt">מבקש את המיקום שלך…</div>';
+        try { nst.pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(p => ok([p.coords.latitude, p.coords.longitude]), no, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 })); }
+        catch (err) {
+          /* a page can ask again, but once the browser or the phone said no, only the user can undo it in settings */
+          const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua);
+          const how = ios && /CriOS/.test(ua) ? 'בהגדרות של האייפון: <b>אפליקציות ← Chrome ← מיקום ← בזמן השימוש ביישום</b>.'
+            : ios ? 'בהגדרות של האייפון: <b>אפליקציות ← Safari ← מיקום ← שאל</b>. ואז ב-Safari: <b>aA ← הגדרות אתר ← מיקום ← אפשר</b>.'
+            : /Android/.test(ua) ? 'בשורת הכתובת לוחצים על הסמל משמאל ל-buyme.co.il ← <b>הרשאות ← מיקום ← אפשר</b>.'
+            : 'בשורת הכתובת לוחצים על הסמל ליד buyme.co.il ומאשרים <b>מיקום</b>.';
+          nearOut.innerHTML = `<div class="bt-cnt" style="font-size:14px;line-height:1.6">${err && err.code === 3 ? 'לקח יותר מדי זמן לקבל מיקום.' : 'הטלפון לא נתן לדוח לקבל מיקום.'} כדי לאשר: ${how}</div><button class="bt-more" data-a="nm" data-m="near">אישרתי, נסה שוב</button>`;
+          return;
+        }
+      }
+      try { nst.geo ??= await fetch(GEO).then(r => r.json()); } catch { nearOut.innerHTML = '<div class="bt-cnt">לא הצלחתי לטעון את מפת העסקים. נסו שוב בעוד רגע.</div>'; return; }
+      pool = all.filter(b => nst.geo[b.id]).map(b => ({ b, d: km(nst.pos, nst.geo[b.id]), ap: nst.geo[b.id].length > 2 })).sort((x, y) => x.d - y.d);
+      const chains = all.filter(b => !nst.geo[b.id] && b.siteAddress).length;
+      note = chains ? `<div class="bt-cnt">${chains === 1 ? 'ויש עוד רשת אחת עם סניפים. אותה' : `ויש עוד ${chains} רשתות עם סניפים. אותן`} אפשר למצוא ב"לפי אזור".</div>` : '';
+    }
+    const cats = {}; pool.forEach(({ b }) => { const c = catOf(b); if (c) cats[c] = (cats[c] || 0) + 1; });
+    const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
+    if (nst.cat && !top.includes(nst.cat)) nst.cat = '';
+    const list = nst.cat ? pool.filter(({ b }) => catOf(b) === nst.cat) : pool;
+    nearOut.innerHTML = head + `<div class="bt-cats">${['', ...top].map(c => `<button class="bt-cat${c === nst.cat ? ' on' : ''}" data-a="cat" data-c="${esc(c)}">${c ? esc(c) : 'הכל'}</button>`).join('')}</div>`
+      + `<div class="bt-cnt">${nst.mode === 'near' ? (nst.cat ? esc(nst.cat) + ' לידך' : 'לידך') + ', מהקרוב לרחוק' : `${list.length} עסקים`}</div>`
+      + (list.slice(0, nst.shown).map(({ b, d, ap }) => place(b, d, ap)).join('') || '<div class="bt-cnt">לא נמצאו עסקים.</div>')
+      + (list.length > nst.shown ? `<button class="bt-more" data-a="more">הצג עוד (${list.length - nst.shown})</button>` : '') + note;
+    const sel = nearOut.querySelector('[data-in="reg"]'); if (sel) sel.onchange = e => { nst.region = e.target.value; nst.shown = 20; drawNear(); };
+  };
+  const nearClick = b => {
+    const a = b.dataset.a;
+    if (a === 'nm') { nst.mode = b.dataset.m; nst.shown = 20; }
+    if (a === 'cat') { nst.cat = b.dataset.c; nst.shown = 20; }
+    if (a === 'more') nst.shown += 20;
+    drawNear();
   };
 })();
