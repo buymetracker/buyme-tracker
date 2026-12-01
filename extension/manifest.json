@@ -1,27 +1,14 @@
 {
   "manifest_version": 3,
   "name": "BUYME Tracker",
-  "version": "1.6",
-  "description": "כל יתרות המתנות ותאריכי התפוגה שלך בדוח אחד",
-  "permissions": [
-    "storage",
-    "scripting",
-    "tabs"
-  ],
-  "host_permissions": [
-    "https://buyme.co.il/*"
-  ],
+  "version": "2.0",
+  "description": "כל המתנות שלך ב-BuyMe ברשימה אחת: יתרה, תוקף, קודי מימוש ואיפה לממש",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://buyme.co.il/*"],
+  "background": { "service_worker": "background.js" },
   "action": {
-    "default_popup": "report.html",
     "default_title": "BUYME Tracker",
-    "default_icon": {
-      "16": "icon16.png",
-      "48": "icon48.png"
-    }
+    "default_icon": { "16": "icon16.png", "48": "icon48.png" }
   },
-  "icons": {
-    "16": "icon16.png",
-    "48": "icon48.png",
-    "128": "icon128.png"
-  }
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
 }

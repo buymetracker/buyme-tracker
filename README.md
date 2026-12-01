@@ -60,7 +60,7 @@
 ```
 src/tracker.js   full source of the phone script
 t.js             built script, served by GitHub Pages
-extension/       desktop Chrome extension (Manifest V3)
+extension/       desktop Chrome extension (Manifest V3): opens BuyMe and runs t.js
 assets/          icon and packaged extension zip
 index.html       landing page
 ```
