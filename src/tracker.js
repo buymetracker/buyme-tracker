@@ -201,7 +201,7 @@
       b.textContent = 'הסתר';
     }
     if (a === 'copy') (navigator.clipboard ? navigator.clipboard.writeText(list[+b.dataset.i].code) : Promise.reject()).then(() => { b.textContent = 'הועתק ✓'; }, () => {});
-    if (a === 'fold') { const body = box.querySelector('[data-body="near"]'), open = body.hidden; body.hidden = !open; b.setAttribute('aria-expanded', open); if (open && !nst.started) { nst.started = true; drawNear(); } }
+    if (a === 'fold') { const body = box.querySelector('[data-body="near"]'), open = body.hidden; body.hidden = !open; b.setAttribute('aria-expanded', open); if (open && !nst.started) { nst.started = true; drawNear().catch(nearErr); } }
     if (a === 'nm' || a === 'cat' || a === 'more') nearClick(b);
     if (a === 'code') { const open = b.dataset.open === '1'; b.dataset.open = open ? '' : '1'; b.textContent = open ? 'הצג' : list[+b.dataset.i].code; b.style.fontFamily = open ? '' : 'ui-monospace,monospace'; }
   };
@@ -290,7 +290,7 @@
   const GEO = 'https://buymetracker.github.io/buyme-tracker/geo.json';
   const nearOut = box.querySelector('[data-out="near"]');
   const nst = { mode: 'reg', region: null, cat: '', shown: 20, pos: null, geo: null, all: null };
-  const allBrands = async () => nst.all ??= (async () => { const m = new Map(); for (const id of ids) for (const b of await brandsFor(id)) m.set(b.id, b); return [...m.values()]; })();
+  const allBrands = async () => nst.all ??= (async () => { const m = new Map(); for (const list of await Promise.all(ids.map(brandsFor))) for (const b of list) m.set(b.id, b); return [...m.values()]; })();
   const catOf = b => ((b.subcategories_on_brands || [])[0] || {}).shortName || ((b.subcategories_on_brands || [])[0] || {}).name || '';
   const regsOf = b => (b.supplier_regions || []).map(r => r.name);
   const ONLINE = 'מימוש אונליין';
@@ -303,10 +303,12 @@
     const btns = a ? `<a class="w" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Waze</a><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">מפות</a>` : branches ? `<a href="${esc(branches)}" target="_blank" rel="noopener">רשימת סניפים</a>` : site ? `<a href="${esc(site)}" target="_blank" rel="noopener">לאתר</a>` : '';
     return `<div class="bt-p"><div class="bt-ph"><b>${esc(b.title)}</b>${d != null ? `<span class="bt-dist">${ap ? '~' : ''}${fmtKm(d)}</span>` : ''}</div><div class="bt-pm">${esc(meta)}</div>${btns ? `<div class="bt-pb">${btns}</div>` : ''}</div>`;
   };
+  const nearErr = e => { nearOut.innerHTML = '<div class="bt-cnt">משהו השתבש (' + esc(String(e && e.message || e)) + ').</div>'; };
   const drawNear = async () => {
     box.querySelectorAll('[data-a="nm"]').forEach(x => x.classList.toggle('on', x.dataset.m === nst.mode));
-    nearOut.innerHTML = '<div class="bt-cnt">טוען…</div>';
-    const all = await allBrands();
+    nearOut.innerHTML = '<div class="bt-cnt">טוען את רשימת העסקים…</div>';
+    let all; try { all = await allBrands(); } catch { all = null; }
+    if (!all || !all.length) { nst.all = null; nearOut.innerHTML = '<div class="bt-cnt">לא הצלחתי לטעון את רשימת העסקים.</div><button class="bt-more" data-a="nm" data-m="' + nst.mode + '">נסו שוב</button>'; return; }
     let pool, head = '', note = '';
     if (nst.mode === 'reg') {
       const cnt = {}; all.forEach(b => regsOf(b).forEach(r => { cnt[r] = (cnt[r] || 0) + 1; }));
@@ -344,13 +346,13 @@
       + `<div class="bt-cnt">${nst.mode === 'near' ? (nst.cat ? esc(nst.cat) + ' לידך' : 'לידך') + ', מהקרוב לרחוק' : `${list.length} עסקים`}</div>`
       + (list.slice(0, nst.shown).map(({ b, d, ap }) => place(b, d, ap)).join('') || '<div class="bt-cnt">לא נמצאו עסקים.</div>')
       + (list.length > nst.shown ? `<button class="bt-more" data-a="more">הצג עוד (${list.length - nst.shown})</button>` : '') + note;
-    const sel = nearOut.querySelector('[data-in="reg"]'); if (sel) sel.onchange = e => { nst.region = e.target.value; nst.shown = 20; drawNear(); };
+    const sel = nearOut.querySelector('[data-in="reg"]'); if (sel) sel.onchange = e => { nst.region = e.target.value; nst.shown = 20; drawNear().catch(nearErr); };
   };
   const nearClick = b => {
     const a = b.dataset.a;
     if (a === 'nm') { nst.mode = b.dataset.m; nst.shown = 20; }
     if (a === 'cat') { nst.cat = b.dataset.c; nst.shown = 20; }
     if (a === 'more') nst.shown += 20;
-    drawNear();
+    drawNear().catch(nearErr);
   };
 })();
